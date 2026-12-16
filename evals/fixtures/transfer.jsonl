@@ -1,0 +1,8 @@
+{"id":"X01","setup":"empty","agent":"采购","turns":["给我看看库里有哪些登山杖。","就要2号，先帮我选中，等组会讨论后再买。"],"required":["products","select"],"choice":2}
+{"id":"X02","setup":"empty","agent":"采购","turns":["找几款露营灯给我比较。","我定第一种，别记成已购。"],"required":["products","select"],"choice":1}
+{"id":"X03","setup":"lookup","prior":{"title":"移液器","prefix":"BIO"},"agent":"采购","turns":["移液器那笔BIO-1，财务要我再交什么？我现在只想看缺项。"],"required":["search_cases","get_case_summary"],"inspect":true}
+{"id":"X04","setup":"ambiguous","prior":{"title":"温度记录仪","prefix":"TMP"},"agent":"采购","turns":["温度记录仪的报销进度能查吗？我只记得品名，分不清是哪单。"],"required":["search_cases"],"clarify":true}
+{"id":"X05","setup":"empty","agent":"报销","turns":["课题组租显卡按小时训练模型，先看看这笔账还少什么。","对方开票了，再检查一遍。"],"uploads":{"0":["充值金额: 200","账单\n日期,本期消费（人民币）\n2026-02-01,38.50\n2026-02-02,6.25"],"1":["电子发票\n价税合计（大写）肆拾肆元柒角伍分（小写）￥44.75"]},"required":["verify"],"checks":[[4475,"需核对发票"],[4475,""]],"expected_category":"云算力"}
+{"id":"X06","setup":"empty","agent":"报销","turns":["帮我核验一下按调用量计费的文本翻译接口，发票之后再补。"],"uploads":{"0":["充值金额: 100","账单\n月份\t费用金额/元\n2026-06\t29.80"]},"required":["verify"],"checks":[[2980,"需核对发票"]],"expected_category":"API 服务"}
+{"id":"X07","setup":"empty","agent":"报销","turns":["去外地参加学术会议，现在只有车票，核一下金额和缺件。"],"uploads":{"0":["铁路电子客票 2026-04-08 票价: 162.50"]},"required":["verify"],"checks":[[16250,"行程单"]],"expected_category":"差旅"}
+{"id":"X08","setup":"empty","agent":"报销","turns":["给实验台买了一盒滤纸，这些凭证够了吗？","这是补开的票，核对一下有没有差额。"],"uploads":{"0":["订单 金额: 35.06 订单编号: FP-813","支付成功 实付金额: 35.06 订单号: FP-813"],"1":["发票 价税合计: 35.60 发票号码: SYN-FP813 订单号: FP-813"]},"required":["verify"],"checks":[[3506,"缺少发票"],[3506,"发票合计"]],"expected_category":"设备耗材"}

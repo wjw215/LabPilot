@@ -1,0 +1,57 @@
+{
+ "options": {
+  "catalog": "1d192e624567af3a034512ae40b805ae5fc2909102c0e4abb7f94956a4b1dbeb",
+  "model": "deepseek-flash",
+  "repeats": 3,
+  "workers": 5
+ },
+ "counts": {
+  "test": 18
+ },
+ "groups": {
+  "test": 6,
+  "dev": 0
+ },
+ "digests": {
+  "evals/round2/datasets/collab.jsonl": "88ab8c50d56c6aa9fc9ab836a6009c8c4bb3e5f92875bb812e970818528db988",
+  "evals/round2/protocol.py": "a915352e0f285196156840fe94f83763d56dc39d6376c36d4ccb1a6616141729",
+  "evals/round2/rag.py": "fdf66599456320bc445532a86d7da173312c7c66d9557fc2a05319f5f1d1143b",
+  "evals/round2/collab.py": "e703e19f3bb01ee8150a398b32e96fddb355d44d2e43f10e772bafc52d3a9526",
+  "evals/round2/single_agent.py.txt": "5e3973ed63f9e5592c73e4c7ad208f012a1ee8d74dbba7d2330d3701e6e39777",
+  "evals/agent.py": "d5865bbf4975eaf257742ff04433dfd2b67ba7219cb521cc1ccdaaf16cfad4d1",
+  "labpilot/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "labpilot/domain.py": "32d2e8f4413568d764e4e05cf5e12818716b31bb42da055829e4bf3dc1e95346",
+  "labpilot/local/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "labpilot/local/__main__.py": "8889d9d20db05f0113cd4f3a1af4925207314f813689cca87785c5443a2d0624",
+  "labpilot/local/answer_guard.py": "f7aedf18c849e959102bdee1bf74cd9628a466a38d81b166f3ae8f288b8a991a",
+  "labpilot/local/assessments.py": "b5c194eb1bff3267c5bd898756d7aee64e01333c2ac3d9105e47ea3a68254d7d",
+  "labpilot/local/context.py": "73c27e69b6cd6ebcd364fa79a9899859c7ef3bc79d9cfa69d892e6ec429d7563",
+  "labpilot/local/expenses.py": "eb53080442b63d71b0125e58fc5001b158b52ff258efd2cd6db8e440096e87f6",
+  "labpilot/local/history.py": "991b3955e15638ed3ad24c415b914ddbfaab7c3f0ea7352598e0122aeb174dc2",
+  "labpilot/local/ledger.py": "5eabd48bd0a92f48fed23609c4963ec35d2a6b58b402e30e8dca7aa57aeb2a43",
+  "labpilot/local/model.py": "9e46a7be45bb75eaa9741c157f8d5592ad5561e2dea4d4874b72621c00b734e0",
+  "labpilot/local/orchestration.py": "34b4ec515a0798768bf6123affeb289a6bb873b757ed23b5f0e748cb9c41a84d",
+  "labpilot/local/package.py": "56303895fd2eb33cc524817acef1d9ec3631920d69d91255878661a9f0b23f88",
+  "labpilot/local/product_index.py": "599bcdabe2a07dd0b94186797c78413d154bfcba00d022ee213639433c18f0bf",
+  "labpilot/local/products.py": "546bd2dbde35cd4f78de2f9b5f66efa69b010703090c795b941998769323a629",
+  "labpilot/local/ranking.py": "679e78fc0ef481fa59677d559dcfcc008975e3112593fcf4c39a186d9a69151d",
+  "labpilot/local/reads.py": "fef073f1830744b6dd75d6f612cf62cd1e3d4067e0b9e5c053775555c109078e",
+  "labpilot/local/resources.py": "25ac349cbdfd000b78ebf63a71fef1d7b36b5bc966ae0592bd6f9331d103cc97",
+  "labpilot/local/runtime.py": "2f47943e8eedaf493561a8c931b8e336b3b7bc61afff98ca6f31da4f18eada31",
+  "labpilot/local/school.py": "4f933a0f636a6be5507d0b9044cfc2d4ba5de27391cb581443bb60fc19efa31f",
+  "labpilot/local/sessions.py": "c063b193f3504404b7e13302e5b149d923bb8eeb74356643528fb32dcc1b4cef",
+  "labpilot/local/sheets.py": "305fe859464a417b6cfa9dbdd5dac6520f938041d5859962c081ebd20c783e69",
+  "labpilot/local/store.py": "766530be2d5bbdbf5a359822bc76cbaf2c590155cc2ec4c9e9d042a8b1378377",
+  "labpilot/local/tools.py": "78d609ca0586d7f1db09cfee234ea7346efe5c6d6d7d6aaa0e45b82656e8d2c2",
+  "labpilot/local/tracing.py": "323ffb4987bf75af965f957b72955bd18ecc66a51bf951d7f0687ade92bc10af",
+  "labpilot/local/validity.py": "5b5a54c2693cd31cda540d62d9812b129f242075edcb1d5199abdba6bde9f460",
+  "labpilot/local/web.py": "20d4d9d4311aa0681a91674a5089ea5fb4e01814aebca0a87271c022045c9185",
+  "labpilot/mailbox.py": "9aeff86e1703390ff53a9df8684faeec0138b58faf9d8134f80fccd0d32e3bd8",
+  "labpilot/parser_worker.py": "fe58d22f7762df1440e698a30286df3b941625794d47309cf20f0e888c7028a7",
+  "labpilot/parsing.py": "71027abd3da1e140accf5e93d131d0c3bbf3953b59dcf78e89802d4f47c891b3",
+  "labpilot/retrieval.py": "9b59f2441ef2742b05a5559458aafa5b1ca6593bbbee43f5ff7ef8a75ebcecbf",
+  "labpilot/workbook.py": "af44aab185685187a824342e20eadcb9deee5cf65dcb07efef8c68dfc9acb9ba",
+  "labpilot/zsh_key.py": "c2a9eed84a99a0b93b8c7ce7284ef4c9f8a0be286c82fc55f092fa7c2cf22f8a"
+ },
+ "at": "2026-12-15T18:20:02.456767+00:00"
+}

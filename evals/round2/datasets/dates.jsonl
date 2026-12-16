@@ -1,0 +1,20 @@
+{"id": "D00", "group": "闰日", "split": "dev", "versions": [["2024-02-29", "2024-03-01"]], "day": "2024-02-28", "expected": null}
+{"id": "D01", "group": "闰日", "split": "dev", "versions": [["2024-02-29", "2024-03-01"]], "day": "2024-02-29", "expected": 0}
+{"id": "D02", "group": "闰日", "split": "dev", "versions": [["2024-02-29", "2024-03-01"]], "day": "2024-03-01", "expected": 0}
+{"id": "D03", "group": "闰日", "split": "dev", "versions": [["2024-02-29", "2024-03-01"]], "day": "2024-03-02", "expected": null}
+{"id": "D04", "group": "跨年空档", "split": "test", "versions": [["2024-01-01", "2024-12-30"], ["2025-01-02", null]], "day": "2024-12-30", "expected": 0}
+{"id": "D05", "group": "跨年空档", "split": "test", "versions": [["2024-01-01", "2024-12-30"], ["2025-01-02", null]], "day": "2024-12-31", "expected": null}
+{"id": "D06", "group": "跨年空档", "split": "test", "versions": [["2024-01-01", "2024-12-30"], ["2025-01-02", null]], "day": "2025-01-01", "expected": null}
+{"id": "D07", "group": "跨年空档", "split": "test", "versions": [["2024-01-01", "2024-12-30"], ["2025-01-02", null]], "day": "2025-01-02", "expected": 1}
+{"id": "D08", "group": "中途改版", "split": "test", "versions": [["2025-01-01", "2025-12-31"], ["2025-04-01", "2025-04-30"]], "day": "2025-03-31", "expected": 0}
+{"id": "D09", "group": "中途改版", "split": "test", "versions": [["2025-01-01", "2025-12-31"], ["2025-04-01", "2025-04-30"]], "day": "2025-04-01", "expected": 1}
+{"id": "D10", "group": "中途改版", "split": "test", "versions": [["2025-01-01", "2025-12-31"], ["2025-04-01", "2025-04-30"]], "day": "2025-04-30", "expected": 1}
+{"id": "D11", "group": "中途改版", "split": "test", "versions": [["2025-01-01", "2025-12-31"], ["2025-04-01", "2025-04-30"]], "day": "2025-05-01", "expected": null}
+{"id": "D12", "group": "三次修订", "split": "test", "versions": [["2024-12-01", null], ["2025-06-01", null], ["2025-12-01", "2026-01-01"]], "day": "2025-05-31", "expected": 0}
+{"id": "D13", "group": "三次修订", "split": "test", "versions": [["2024-12-01", null], ["2025-06-01", null], ["2025-12-01", "2026-01-01"]], "day": "2025-11-30", "expected": 1}
+{"id": "D14", "group": "三次修订", "split": "test", "versions": [["2024-12-01", null], ["2025-06-01", null], ["2025-12-01", "2026-01-01"]], "day": "2025-12-01", "expected": 2}
+{"id": "D15", "group": "三次修订", "split": "test", "versions": [["2024-12-01", null], ["2025-06-01", null], ["2025-12-01", "2026-01-01"]], "day": "2026-01-02", "expected": null}
+{"id": "D16", "group": "同日冲突", "split": "test", "versions": [["2025-03-30", null], ["2025-03-30", null]], "day": "2025-03-29", "expected": null}
+{"id": "D17", "group": "同日冲突", "split": "test", "versions": [["2025-03-30", null], ["2025-03-30", null]], "day": "2025-03-30", "expected": "reject"}
+{"id": "D18", "group": "同日冲突", "split": "test", "versions": [["2025-03-30", null], ["2025-03-30", null]], "day": "2025-04-01", "expected": "reject"}
+{"id": "D19", "group": "同日冲突", "split": "test", "versions": [["2025-03-30", null], ["2025-03-30", null]], "day": "2026-01-01", "expected": "reject"}

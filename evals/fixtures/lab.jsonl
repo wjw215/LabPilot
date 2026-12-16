@@ -1,0 +1,16 @@
+{"id": "lab-01", "kind": "budget", "query": "无线鼠标", "price_max_major": 200, "relevant": ["CAN-GX-27-1"]}
+{"id": "lab-02", "kind": "budget", "query": "静音鼠标", "price_max_major": 1100, "relevant": ["CAN-GX-27-4"]}
+{"id": "lab-03", "kind": "budget", "query": "静音鼠标", "price_max_major": 500, "relevant": []}
+{"id": "lab-04", "kind": "budget", "query": "无线鼠标", "price_max_major": 183.99, "relevant": []}
+{"id": "lab-05", "kind": "budget", "query": "无线鼠标", "price_max_major": 184, "relevant": ["CAN-GX-27-1"]}
+{"id": "lab-06", "kind": "budget", "query": "蓝牙耳机", "price_max_major": 500, "relevant": ["CAN-LEGACY-029"]}
+{"id": "lab-07", "kind": "budget", "query": "耳机 降噪", "price_max_major": 600, "relevant": ["CAN-GX-06-3"]}
+{"id": "lab-08", "kind": "budget", "query": "耳机 降噪", "price_max_major": 500, "relevant": []}
+{"id": "lab-09", "kind": "budget", "query": "65W 充电器", "price_max_major": 400, "relevant": ["CAN-LEGACY-004", "CAN-GX-05-3"]}
+{"id": "lab-10", "kind": "budget", "query": "充电器 迷你", "price_max_major": 90, "relevant": ["CAN-LEGACY-031"]}
+{"id": "lab-11", "kind": "budget", "query": "数据线", "price_max_major": 60, "relevant": ["CAN-LEGACY-034"]}
+{"id": "lab-12", "kind": "budget", "query": "读卡器", "price_max_major": 79, "relevant": ["CAN-LEGACY-037"]}
+{"id": "lab-13", "kind": "budget", "query": "读卡器", "price_max_major": 78.99, "relevant": []}
+{"id": "lab-14", "kind": "budget", "query": "充电器", "price_max_major": 160, "relevant": ["CAN-LEGACY-031", "CAN-LEGACY-004"]}
+{"id": "lab-15", "kind": "budget", "query": "耳机", "price_max_major": 299, "relevant": ["CAN-LEGACY-029"]}
+{"id": "lab-16", "kind": "budget", "query": "耳机", "price_max_major": 298.99, "relevant": []}

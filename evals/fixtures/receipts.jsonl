@@ -1,0 +1,33 @@
+{"id": "equipment-ok", "category": "设备耗材", "docs": ["订单 金额: 179.00 订单编号: LP-1", "支付成功 实付金额: 179.00 订单号: LP-1", "发票 价税合计: 179.00 订单号: LP-1 发票号码: TEST-8"], "paid_cents": 17900, "issues": []}
+{"id": "split-payment", "category": "设备耗材", "docs": ["订单 金额: 179.00 订单编号: LP-1", "支付成功 实付金额: 100.01 订单号: LP-1", "支付成功 实付金额: 78.99 订单号: LP-1", "发票 价税合计: 179.00 订单号: LP-1 发票号码: TEST-8"], "paid_cents": 17900, "issues": []}
+{"id": "no-invoice", "category": "设备耗材", "docs": ["订单 金额: 179.00 订单编号: LP-1", "支付成功 实付金额: 179.00 订单号: LP-1"], "paid_cents": 17900, "issues": ["缺少发票"]}
+{"id": "no-payment", "category": "设备耗材", "docs": ["订单 金额: 179.00 订单编号: LP-1", "发票 价税合计: 179.00 订单号: LP-1 发票号码: TEST-8"], "paid_cents": null, "issues": ["缺少支付"]}
+{"id": "no-order", "category": "设备耗材", "docs": ["支付成功 实付金额: 179.00 订单号: LP-1", "发票 价税合计: 179.00 订单号: LP-1 发票号码: TEST-8"], "paid_cents": 17900, "issues": ["缺少订单"]}
+{"id": "one-cent", "category": "设备耗材", "docs": ["订单 金额: 179.00 订单编号: LP-1", "支付成功 实付金额: 179.00 订单号: LP-1", "发票 价税合计: 178.99 订单号: LP-1 发票号码: TEST-8"], "paid_cents": 17900, "issues": ["发票合计"]}
+{"id": "wrong-order", "category": "设备耗材", "docs": ["订单 金额: 179.00 订单编号: LP-1", "支付成功 实付金额: 179.00 订单号: LP-1", "发票 价税合计: 179.00 订单号: LP-2 发票号码: TEST-8"], "paid_cents": 17900, "issues": ["订单编号不一致"]}
+{"id": "missing-ref", "category": "设备耗材", "docs": ["订单 金额: 179.00 订单编号: LP-1", "支付成功 实付金额: 179.00 订单号: LP-1", "发票 价税合计: 179.00  发票号码: TEST-8"], "paid_cents": 17900, "issues": ["订单号不完整"]}
+{"id": "confirmed-ref", "category": "设备耗材", "docs": ["订单 金额: 179.00 订单编号: LP-1", "支付成功 实付金额: 179.00 订单号: LP-1", "发票 价税合计: 179.00  发票号码: TEST-8"], "paid_cents": 17900, "issues": [], "confirmed": [2]}
+{"id": "duplicate-number", "category": "设备耗材", "docs": ["订单 金额: 179.00 订单编号: LP-1", "支付成功 实付金额: 179.00 订单号: LP-1", "发票 价税合计: 100.00 订单号: LP-1 发票号码: TEST-8", "发票 价税合计: 79.00 订单号: LP-1 发票号码: TEST-8"], "paid_cents": 17900, "issues": ["发票号码重复"]}
+{"id": "same-file", "category": "设备耗材", "docs": ["订单 金额: 179.00 订单编号: LP-1", "支付成功 实付金额: 179.00 订单号: LP-1", "发票 价税合计: 179.00 订单号: LP-1 发票号码: TEST-8", "发票 价税合计: 179.00 订单号: LP-1 发票号码: TEST-8"], "paid_cents": 17900, "issues": []}
+{"id": "shared-invoice", "category": "设备耗材", "docs": ["订单 金额: 179.00 订单编号: LP-1", "支付成功 实付金额: 179.00 订单号: LP-1", "发票 价税合计: 179.00 订单号: LP-1 发票号码: TEST-8"], "paid_cents": 17900, "issues": ["其他事项存在相同发票号"], "other": "发票 价税合计: 179.00 订单号: LP-1 发票号码: TEST-8 另一笔"}
+{"id": "ledger-price", "category": "设备耗材", "docs": ["订单 金额: 179.00 订单编号: LP-1", "支付成功 实付金额: 179.00 订单号: LP-1", "发票 价税合计: 179.00 订单号: LP-1 发票号码: TEST-8"], "paid_cents": 17900, "issues": ["登记实付与凭证合计不一致"], "purchase": {"reported_paid_cents": 18000}}
+{"id": "ledger-order", "category": "设备耗材", "docs": ["订单 金额: 179.00 订单编号: LP-1", "支付成功 实付金额: 179.00 订单号: LP-1", "发票 价税合计: 179.00 订单号: LP-1 发票号码: TEST-8"], "paid_cents": 17900, "issues": ["登记订单号与凭证不一致"], "purchase": {"order_no": "LP-2"}}
+{"id": "merchant", "category": "设备耗材", "docs": ["订单 金额: 179.00 订单编号: LP-1\n商户: A", "支付成功 实付金额: 179.00 订单号: LP-1\n商户: B", "发票 价税合计: 179.00 订单号: LP-1 发票号码: TEST-8"], "paid_cents": 17900, "issues": ["商户名称不同"]}
+{"id": "currency", "category": "设备耗材", "docs": ["订单 金额: 179.00 订单编号: LP-1", "支付成功 实付金额: 179.00 订单号: LP-1 USD", "发票 价税合计: 179.00 订单号: LP-1 发票号码: TEST-8"], "paid_cents": null, "issues": ["补录支付金额"]}
+{"id": "prepaid", "category": "API 服务", "docs": ["充值金额: 500", "账单 实际消费: 100", "发票 价税合计: 100"], "paid_cents": 10000, "issues": []}
+{"id": "no-bill", "category": "API 服务", "docs": ["充值金额: 500", "发票 价税合计: 100"], "paid_cents": null, "issues": ["需核对账单"]}
+{"id": "no-invoice-api", "category": "API 服务", "docs": ["充值金额: 500", "账单 实际消费: 100"], "paid_cents": 10000, "issues": ["需核对发票"]}
+{"id": "credit-short", "category": "API 服务", "docs": ["充值金额: 90", "账单 实际消费: 100", "发票 价税合计: 100"], "paid_cents": 10000, "issues": ["消费高于"]}
+{"id": "api-invoice", "category": "API 服务", "docs": ["充值金额: 500", "账单 实际消费: 100", "发票 金额: 500"], "paid_cents": 10000, "issues": ["发票合计与消费账单不符"]}
+{"id": "api-funding", "category": "API 服务", "docs": ["充值金额: 500", "账单 实际消费: 100", "发票 价税合计: 100", "支付成功 金额: 499"], "paid_cents": 10000, "issues": ["支付和充值金额不一致"]}
+{"id": "gpu-bill", "category": "云算力", "docs": ["支付成功 金额: 100", "账单 实际消费: 100", "发票 价税合计: 100"], "paid_cents": 10000, "issues": []}
+{"id": "gpu-two-months", "category": "云算力", "docs": ["充值金额: 500", "2026-01 账单 实际消费: 80", "2026-02 账单 实际消费: 20", "发票 价税合计: 100"], "paid_cents": 10000, "issues": []}
+{"id": "gpu-no-funds", "category": "云算力", "docs": ["账单 实际消费: 100", "发票 价税合计: 100"], "paid_cents": 10000, "issues": ["请补充支付或充值记录"]}
+{"id": "trip", "category": "差旅", "docs": ["行程单 2026-03-01 2026-03-08", "高铁票 票价: 80 2026-03-01", "住宿票 住宿金额: 300 2026-03-02 2026-03-04"], "paid_cents": 38000, "issues": []}
+{"id": "travel-no-plan", "category": "差旅", "docs": ["高铁票 票价: 80 2026-03-01"], "paid_cents": 8000, "issues": ["请补充行程单"]}
+{"id": "travel-window", "category": "差旅", "docs": ["行程单 2026-03-01 2026-03-08", "高铁票 票价: 80 2026-03-09"], "paid_cents": 8000, "issues": ["票据日期超出"]}
+{"id": "travel-overlap", "category": "差旅", "docs": ["行程单 2026-03-01 2026-03-08", "住宿票 住宿金额: 300 2026-03-02 2026-03-04", "住宿票 住宿金额: 300 2026-03-03 2026-03-04"], "paid_cents": 60000, "issues": ["住宿日期重叠"]}
+{"id": "travel-checkout", "category": "差旅", "docs": ["行程单 2026-03-01 2026-03-08", "住宿票 住宿金额: 300 2026-03-02 2026-03-04", "住宿票 住宿金额: 300 2026-03-04 2026-03-05"], "paid_cents": 60000, "issues": []}
+{"id": "travel-reversed", "category": "差旅", "docs": ["行程单 2026-03-01 2026-03-08", "住宿票 住宿金额: 300 2026-03-06 2026-03-04"], "paid_cents": 30000, "issues": ["入住日期应早于"]}
+{"id": "travel-no-date", "category": "差旅", "docs": ["行程单 2026-03-01 2026-03-08", "高铁票 票价: 80"], "paid_cents": 8000, "issues": ["交通票缺少日期"]}
+{"id": "travel-paid", "category": "差旅", "docs": ["行程单 2026-03-01 2026-03-08", "高铁票 票价: 80 2026-03-01", "支付成功 金额: 70"], "paid_cents": 8000, "issues": ["支付与交通"]}

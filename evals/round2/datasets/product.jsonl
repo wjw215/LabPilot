@@ -1,0 +1,83 @@
+{"id": "gx-01", "group": "globex-lexical", "query": "旅行三件套", "budget": null, "gold": ["CAN-LEGACY-000", "CAN-LEGACY-010"], "split": "dev", "kind": "regression"}
+{"id": "gx-02", "group": "globex-lexical", "query": "抗造不含塑料的旅行三件套", "budget": null, "skip": "未提供海外配送或材质排除接口", "gold": ["CAN-024"], "split": "dev", "kind": "regression"}
+{"id": "gx-03", "group": "globex-lexical", "query": "记忆棉颈枕的旅行套装", "budget": null, "gold": ["CAN-LEGACY-010"], "split": "dev", "kind": "regression"}
+{"id": "gx-04", "group": "globex-lexical", "query": "颈枕", "budget": null, "gold": ["CAN-LEGACY-011", "CAN-LEGACY-010", "CAN-LEGACY-000"], "split": "dev", "kind": "regression"}
+{"id": "gx-05", "group": "globex-lexical", "query": "遮光眼罩", "budget": null, "gold": ["CAN-LEGACY-012", "CAN-LEGACY-024", "CAN-LEGACY-010", "CAN-LEGACY-000"], "split": "dev", "kind": "regression"}
+{"id": "gx-06", "group": "globex-lexical", "query": "天然材质不要塑料的眼罩", "budget": null, "gold": ["CAN-LEGACY-012"], "split": "dev", "kind": "regression"}
+{"id": "gx-07", "group": "globex-lexical", "query": "登机箱", "budget": null, "gold": ["CAN-LEGACY-001", "CAN-LEGACY-015"], "split": "dev", "kind": "regression"}
+{"id": "gx-08", "group": "globex-lexical", "query": "24寸托运行李箱", "budget": null, "gold": ["CAN-LEGACY-014"], "split": "dev", "kind": "regression"}
+{"id": "gx-09", "group": "globex-lexical", "query": "铝框行李箱 结实抗摔", "budget": null, "gold": ["CAN-LEGACY-001", "CAN-LEGACY-014", "CAN-LEGACY-028"], "split": "dev", "kind": "regression"}
+{"id": "gx-10", "group": "globex-lexical", "query": "便宜的塑料硬壳登机箱", "budget": null, "gold": ["CAN-LEGACY-015"], "split": "dev", "kind": "regression"}
+{"id": "gx-11", "group": "globex-lexical", "query": "压缩收纳袋 行李分装", "budget": null, "gold": ["CAN-LEGACY-013", "CAN-LEGACY-025"], "split": "dev", "kind": "regression"}
+{"id": "gx-12", "group": "globex-lexical", "query": "折叠双肩包", "budget": null, "gold": ["CAN-LEGACY-002"], "split": "dev", "kind": "regression"}
+{"id": "gx-13", "group": "globex-lexical", "query": "防水卷口背包 涉水用", "budget": null, "gold": ["CAN-LEGACY-017"], "split": "dev", "kind": "regression"}
+{"id": "gx-14", "group": "globex-lexical", "query": "亚麻材质的收纳", "budget": null, "gold": ["CAN-LEGACY-018"], "split": "dev", "kind": "regression"}
+{"id": "gx-15", "group": "globex-lexical", "query": "桑蚕丝睡袋内胆", "budget": null, "gold": ["CAN-LEGACY-008"], "split": "dev", "kind": "regression"}
+{"id": "gx-16", "group": "globex-lexical", "query": "露营用的羽绒睡袋", "budget": null, "gold": ["CAN-LEGACY-055"], "split": "dev", "kind": "regression"}
+{"id": "gx-17", "group": "globex-lexical", "query": "速干毛巾", "budget": null, "gold": ["CAN-LEGACY-006"], "split": "dev", "kind": "regression"}
+{"id": "gx-18", "group": "globex-lexical", "query": "隔音耳塞 睡觉用", "budget": null, "gold": ["CAN-LEGACY-023"], "split": "dev", "kind": "regression"}
+{"id": "gx-19", "group": "globex-lexical", "query": "RFID 防盗刷证件包", "budget": null, "gold": ["CAN-LEGACY-021"], "split": "dev", "kind": "regression"}
+{"id": "gx-20", "group": "globex-lexical", "query": "行李秤", "budget": null, "gold": ["CAN-LEGACY-022"], "split": "dev", "kind": "regression"}
+{"id": "gx-21", "group": "globex-lexical", "query": "行李捆扎带 带TSA锁", "budget": null, "gold": ["CAN-LEGACY-026"], "split": "dev", "kind": "regression"}
+{"id": "gx-22", "group": "globex-lexical", "query": "折叠水壶 硅胶的", "budget": null, "gold": ["CAN-LEGACY-020"], "split": "dev", "kind": "regression"}
+{"id": "gx-23", "group": "globex-lexical", "query": "保温水壶 不要塑料内胆", "budget": null, "gold": ["CAN-LEGACY-057"], "split": "dev", "kind": "regression"}
+{"id": "gx-24", "group": "globex-lexical", "query": "降噪耳机", "budget": null, "skip": "无可购人民币标注", "gold": [], "split": "dev", "kind": "regression"}
+{"id": "gx-25", "group": "globex-lexical", "query": "预算内的入门蓝牙耳机", "budget": null, "gold": ["CAN-LEGACY-029"], "split": "dev", "kind": "regression"}
+{"id": "gx-26", "group": "globex-lexical", "query": "氮化镓充电器 全球插脚", "budget": null, "gold": ["CAN-LEGACY-004", "CAN-LEGACY-032"], "split": "dev", "kind": "regression"}
+{"id": "gx-27", "group": "globex-lexical", "query": "100W 多口快充", "budget": null, "gold": ["CAN-LEGACY-032"], "split": "dev", "kind": "regression"}
+{"id": "gx-28", "group": "globex-lexical", "query": "迷你单口充电器", "budget": null, "gold": ["CAN-LEGACY-031"], "split": "dev", "kind": "regression"}
+{"id": "gx-29", "group": "globex-lexical", "query": "移动电源 能带上飞机吗", "budget": null, "gold": ["CAN-LEGACY-033"], "split": "dev", "kind": "regression"}
+{"id": "gx-30", "group": "globex-lexical", "query": "全球通用转换插头", "budget": null, "gold": ["CAN-LEGACY-035"], "split": "dev", "kind": "regression"}
+{"id": "gx-31", "group": "globex-lexical", "query": "三合一数据线", "budget": null, "gold": ["CAN-LEGACY-034"], "split": "dev", "kind": "regression"}
+{"id": "gx-32", "group": "globex-lexical", "query": "手机三脚架 旅拍", "budget": null, "gold": ["CAN-LEGACY-036"], "split": "dev", "kind": "regression"}
+{"id": "gx-33", "group": "globex-lexical", "query": "读卡器", "budget": null, "gold": ["CAN-LEGACY-037"], "split": "dev", "kind": "regression"}
+{"id": "gx-34", "group": "globex-lexical", "query": "中性气质的咖啡杯", "budget": null, "gold": ["CAN-LEGACY-040", "CAN-LEGACY-039"], "split": "dev", "kind": "regression"}
+{"id": "gx-35", "group": "globex-lexical", "query": "手工粗陶 侘寂风", "budget": null, "gold": ["CAN-LEGACY-039", "CAN-LEGACY-005"], "split": "dev", "kind": "regression"}
+{"id": "gx-36", "group": "globex-lexical", "query": "旅行茶具套装", "budget": null, "gold": ["CAN-LEGACY-005"], "split": "dev", "kind": "regression"}
+{"id": "gx-37", "group": "globex-lexical", "query": "竹制餐具 环保无塑料", "budget": null, "gold": ["CAN-LEGACY-041"], "split": "dev", "kind": "regression"}
+{"id": "gx-38", "group": "globex-lexical", "query": "软木隔热垫", "budget": null, "gold": ["CAN-LEGACY-045"], "split": "dev", "kind": "regression"}
+{"id": "gx-39", "group": "globex-lexical", "query": "手冲咖啡壶", "budget": null, "gold": ["CAN-LEGACY-044"], "split": "dev", "kind": "regression"}
+{"id": "gx-40", "group": "globex-lexical", "query": "便携挂烫机 出差用", "budget": null, "gold": ["CAN-LEGACY-046"], "split": "dev", "kind": "regression"}
+{"id": "gx-41", "group": "globex-lexical", "query": "超轻晴雨伞", "budget": null, "gold": ["CAN-LEGACY-048"], "split": "dev", "kind": "regression"}
+{"id": "gx-42", "group": "globex-lexical", "query": "露营灯 可充电防水", "budget": null, "gold": ["CAN-LEGACY-007", "CAN-LEGACY-050"], "split": "dev", "kind": "regression"}
+{"id": "gx-43", "group": "globex-lexical", "query": "太阳能充电的营地灯", "budget": null, "gold": ["CAN-LEGACY-050"], "split": "dev", "kind": "regression"}
+{"id": "gx-44", "group": "globex-lexical", "query": "登山杖", "budget": null, "gold": ["CAN-LEGACY-052", "CAN-LEGACY-051"], "split": "dev", "kind": "regression"}
+{"id": "gx-45", "group": "globex-lexical", "query": "碳纤维超轻登山杖", "budget": null, "gold": ["CAN-LEGACY-052"], "split": "dev", "kind": "regression"}
+{"id": "gx-46", "group": "globex-lexical", "query": "入门价位的铝合金登山杖", "budget": null, "gold": ["CAN-LEGACY-051"], "split": "dev", "kind": "regression"}
+{"id": "gx-47", "group": "globex-lexical", "query": "自动充气防潮垫", "budget": null, "gold": ["CAN-LEGACY-054"], "split": "dev", "kind": "regression"}
+{"id": "gx-48", "group": "globex-lexical", "query": "折叠露营凳 承重要够", "budget": null, "gold": ["CAN-LEGACY-053"], "split": "dev", "kind": "regression"}
+{"id": "gx-49", "group": "globex-lexical", "query": "钛合金炊具 无涂层", "budget": null, "gold": ["CAN-LEGACY-059"], "split": "dev", "kind": "regression"}
+{"id": "gx-50", "group": "globex-lexical", "query": "超轻防风外套", "budget": null, "gold": ["CAN-LEGACY-058"], "split": "dev", "kind": "regression"}
+{"id": "gx-51", "group": "globex-lexical", "query": "300元以内抗造又不含塑料的旅行装备", "budget": 300, "skip": "未提供海外配送或材质排除接口", "gold": ["CAN-024", "CAN-LEGACY-012"], "split": "dev", "kind": "regression"}
+{"id": "gx-52", "group": "globex-lexical", "query": "预算100元以内的收纳用品", "budget": 100, "gold": ["CAN-LEGACY-013", "CAN-LEGACY-025"], "split": "dev", "kind": "regression"}
+{"id": "gx-53", "group": "globex-lexical", "query": "能寄到美国的登山杖", "budget": null, "skip": "未提供海外配送或材质排除接口", "gold": ["CAN-LEGACY-052", "CAN-LEGACY-051"], "split": "dev", "kind": "regression"}
+{"id": "gx-54", "group": "globex-lexical", "query": "能寄到日本的天然材质家居", "budget": null, "skip": "未提供海外配送或材质排除接口", "gold": ["CAN-LEGACY-039", "CAN-LEGACY-042", "CAN-LEGACY-005"], "split": "dev", "kind": "regression"}
+{"id": "gx-55", "group": "globex-lexical", "query": "500元以内能寄到欧洲的户外装备", "budget": 500, "skip": "未提供海外配送或材质排除接口", "gold": ["CAN-LEGACY-050", "CAN-LEGACY-054", "CAN-LEGACY-059", "CAN-LEGACY-056"], "split": "dev", "kind": "regression"}
+{"id": "gx-56", "group": "globex-semantic", "query": "坐飞机脖子老是很难受有什么办法", "budget": null, "gold": ["CAN-LEGACY-011", "CAN-LEGACY-010", "CAN-LEGACY-000"], "split": "dev", "kind": "regression"}
+{"id": "gx-57", "group": "globex-semantic", "query": "睡觉怕光想把眼睛遮起来", "budget": null, "gold": ["CAN-LEGACY-012", "CAN-LEGACY-024"], "split": "dev", "kind": "regression"}
+{"id": "gx-58", "group": "globex-semantic", "query": "怕行李太重被机场罚钱", "budget": null, "gold": ["CAN-LEGACY-022"], "split": "dev", "kind": "regression"}
+{"id": "gx-59", "group": "globex-semantic", "query": "想买个喝咖啡的杯子但别太花哨", "budget": null, "gold": ["CAN-LEGACY-040", "CAN-LEGACY-039"], "split": "dev", "kind": "regression"}
+{"id": "gx-60", "group": "globex-semantic", "query": "爬山膝盖不太好需要有东西支撑", "budget": null, "gold": ["CAN-LEGACY-052", "CAN-LEGACY-051"], "split": "dev", "kind": "regression"}
+{"id": "gx-61", "group": "globex-semantic", "query": "在帐篷里睡地上又硬又凉", "budget": null, "gold": ["CAN-LEGACY-054"], "split": "dev", "kind": "regression"}
+{"id": "gx-62", "group": "globex-semantic", "query": "出门在外手机没电很麻烦", "budget": null, "gold": ["CAN-LEGACY-033"], "split": "dev", "kind": "regression"}
+{"id": "gx-63", "group": "globex-semantic", "query": "去国外插座跟国内不一样插不进去", "budget": null, "gold": ["CAN-LEGACY-035"], "split": "dev", "kind": "regression"}
+{"id": "gx-64", "group": "globex-semantic", "query": "衣服压出褶子了没法见人", "budget": null, "gold": ["CAN-LEGACY-046"], "split": "dev", "kind": "regression"}
+{"id": "gx-65", "group": "globex-semantic", "query": "又怕下雨又怕晒想带一个就够", "budget": null, "gold": ["CAN-LEGACY-048"], "split": "dev", "kind": "regression"}
+{"id": "gx-66", "group": "globex-semantic", "query": "洗完澡擦身体的东西要干得快", "budget": null, "gold": ["CAN-LEGACY-006"], "split": "dev", "kind": "regression"}
+{"id": "gx-67", "group": "globex-semantic", "query": "住青旅嫌床单不干净想自己带一层", "budget": null, "gold": ["CAN-LEGACY-008"], "split": "dev", "kind": "regression"}
+{"id": "lab-01", "group": "lab-budget", "query": "无线鼠标", "budget": 200, "gold": ["CAN-GX-27-1"], "split": "dev", "kind": "regression"}
+{"id": "lab-02", "group": "lab-budget", "query": "静音鼠标", "budget": 1100, "gold": ["CAN-GX-27-4"], "split": "dev", "kind": "regression"}
+{"id": "lab-03", "group": "lab-budget", "query": "静音鼠标", "budget": 500, "gold": [], "split": "dev", "kind": "regression"}
+{"id": "lab-04", "group": "lab-budget", "query": "无线鼠标", "budget": 183.99, "gold": [], "split": "dev", "kind": "regression"}
+{"id": "lab-05", "group": "lab-budget", "query": "无线鼠标", "budget": 184, "gold": ["CAN-GX-27-1"], "split": "dev", "kind": "regression"}
+{"id": "lab-06", "group": "lab-budget", "query": "蓝牙耳机", "budget": 500, "gold": ["CAN-LEGACY-029"], "split": "dev", "kind": "regression"}
+{"id": "lab-07", "group": "lab-budget", "query": "耳机 降噪", "budget": 600, "gold": ["CAN-GX-06-3"], "split": "dev", "kind": "regression"}
+{"id": "lab-08", "group": "lab-budget", "query": "耳机 降噪", "budget": 500, "gold": [], "split": "dev", "kind": "regression"}
+{"id": "lab-09", "group": "lab-budget", "query": "65W 充电器", "budget": 400, "gold": ["CAN-LEGACY-004", "CAN-GX-05-3"], "split": "dev", "kind": "regression"}
+{"id": "lab-10", "group": "lab-budget", "query": "充电器 迷你", "budget": 90, "gold": ["CAN-LEGACY-031"], "split": "dev", "kind": "regression"}
+{"id": "lab-11", "group": "lab-budget", "query": "数据线", "budget": 60, "gold": ["CAN-LEGACY-034"], "split": "dev", "kind": "regression"}
+{"id": "lab-12", "group": "lab-budget", "query": "读卡器", "budget": 79, "gold": ["CAN-LEGACY-037"], "split": "dev", "kind": "regression"}
+{"id": "lab-13", "group": "lab-budget", "query": "读卡器", "budget": 78.99, "gold": [], "split": "dev", "kind": "regression"}
+{"id": "lab-14", "group": "lab-budget", "query": "充电器", "budget": 160, "gold": ["CAN-LEGACY-031", "CAN-LEGACY-004"], "split": "dev", "kind": "regression"}
+{"id": "lab-15", "group": "lab-budget", "query": "耳机", "budget": 299, "gold": ["CAN-LEGACY-029"], "split": "dev", "kind": "regression"}
+{"id": "lab-16", "group": "lab-budget", "query": "耳机", "budget": 298.99, "gold": [], "split": "dev", "kind": "regression"}

@@ -1,0 +1,642 @@
+{
+ "counts": {
+  "agent": {
+   "dev": 12,
+   "test": 20
+  },
+  "dates": {
+   "dev": 4,
+   "test": 16
+  },
+  "judge": {
+   "dev": 5,
+   "test": 12
+  },
+  "legacy_agent": {
+   "dev": 7
+  },
+  "legacy_policy": {
+   "dev": 34
+  },
+  "policy": {
+   "dev": 76,
+   "test": 48
+  },
+  "product": {
+   "dev": 83
+  },
+  "receipt": {
+   "dev": 49,
+   "test": 64
+  }
+ },
+ "stats": {
+  "agent.test": {
+   "n": 20,
+   "rules": 20,
+   "judge": 19,
+   "joint": 19,
+   "handoffs": 0,
+   "parallel": 4,
+   "review": [
+    "A28"
+   ]
+  },
+  "agent.dev": {
+   "n": 12,
+   "rules": 12,
+   "judge": 10,
+   "joint": 10,
+   "handoffs": 4,
+   "parallel": 0,
+   "review": [
+    "A03",
+    "A26"
+   ]
+  },
+  "dates.test": {
+   "n": 16,
+   "ok": 16
+  },
+  "dates.dev": {
+   "n": 4,
+   "ok": 4
+  },
+  "judge.test": {
+   "n": 12,
+   "ok": 11
+  },
+  "judge.dev": {
+   "n": 5,
+   "ok": 5
+  },
+  "legacy_agent.dev": {
+   "n": 7,
+   "rules": 6,
+   "judge": 6,
+   "joint": 6,
+   "handoffs": 1,
+   "parallel": 1,
+   "review": [
+    "agent-switch"
+   ]
+  },
+  "legacy_policy.dev": {
+   "n": 34,
+   "hit": 20.0,
+   "dates": 6
+  },
+  "policy.test": {
+   "n": 48,
+   "positive": 40,
+   "dense": {
+    "recall1": 0.775,
+    "recall3": 0.95,
+    "recall5": 0.975,
+    "full3": 0.95,
+    "mrr3": 0.85833
+   },
+   "both_full3": 18,
+   "miss3": [
+    "R103-direct",
+    "R104-scenario"
+   ],
+   "bm25": {
+    "recall1": 0.8,
+    "recall3": 0.95,
+    "recall5": 0.95,
+    "full3": 0.95,
+    "mrr3": 0.86667
+   },
+   "rrf": {
+    "recall1": 0.825,
+    "recall3": 0.925,
+    "recall5": 0.975,
+    "full3": 0.925,
+    "mrr3": 0.875
+   },
+   "rerank": {
+    "recall1": 0.775,
+    "recall3": 0.975,
+    "recall5": 1.0,
+    "full3": 0.975,
+    "mrr3": 0.87083
+   },
+   "positive_scores": {
+    "faithful": 40,
+    "correct": 38,
+    "complete": 38,
+    "relevant": 40,
+    "citation": 39,
+    "abstained": 4,
+    "n": 40,
+    "all5": 37
+   },
+   "unsupported": {
+    "faithful": 8,
+    "correct": 8,
+    "complete": 8,
+    "relevant": 8,
+    "citation": 6,
+    "abstained": 8,
+    "n": 8,
+    "all5": 6
+   }
+  },
+  "policy.dev": {
+   "n": 76,
+   "positive": 72,
+   "dense": {
+    "recall1": 0.84722,
+    "recall3": 0.95833,
+    "recall5": 0.97222,
+    "full3": 0.95833,
+    "mrr3": 0.90741
+   },
+   "both_full3": 34,
+   "miss3": [
+    "R018-scenario",
+    "R029-direct",
+    "R029-scenario"
+   ],
+   "bm25": {
+    "recall1": 0.81944,
+    "recall3": 0.95833,
+    "recall5": 0.97222,
+    "full3": 0.95833,
+    "mrr3": 0.89583
+   },
+   "rrf": {
+    "recall1": 0.86111,
+    "recall3": 0.97222,
+    "recall5": 0.98611,
+    "full3": 0.97222,
+    "mrr3": 0.91898
+   },
+   "rerank": {
+    "recall1": 0.90278,
+    "recall3": 0.98611,
+    "recall5": 1.0,
+    "full3": 0.98611,
+    "mrr3": 0.94676
+   }
+  },
+  "product.dev": {
+   "n": 83,
+   "skips": {
+    "未提供海外配送或材质排除接口": 5,
+    "无可购人民币标注": 1
+   },
+   "regression": {
+    "n": 72,
+    "bm25": {
+     "recall": 0.87616,
+     "mrr": 0.83333,
+     "ndcg": 0.83865,
+     "hit1": 0.79167,
+     "hit6": 0.90278
+    },
+    "embedding": {
+     "recall": 0.91898,
+     "mrr": 0.86667,
+     "ndcg": 0.86947,
+     "hit1": 0.83333,
+     "hit6": 0.94444
+    },
+    "rrf": {
+     "recall": 0.92824,
+     "mrr": 0.87037,
+     "ndcg": 0.87756,
+     "hit1": 0.81944,
+     "hit6": 0.95833
+    },
+    "rerank": {
+     "recall": 0.96528,
+     "mrr": 0.8963,
+     "ndcg": 0.90578,
+     "hit1": 0.86111,
+     "hit6": 0.97222
+    },
+    "miss6": [
+     "gx-05",
+     "gx-60",
+     "gx-64"
+    ]
+   },
+   "constraint_pass": {
+    "scenario": 0,
+    "below": 0
+   }
+  },
+  "receipt.test": {
+   "n": 64,
+   "new": {
+    "n": 64,
+    "ok": 63,
+    "unsafe": 0,
+    "invalid": 43,
+    "exported": 21,
+    "critical": 0
+   }
+  },
+  "receipt.dev": {
+   "n": 49,
+   "regression": {
+    "n": 33,
+    "ok": 33,
+    "unsafe": 0,
+    "invalid": 24,
+    "exported": 9,
+    "critical": 0
+   },
+   "new": {
+    "n": 16,
+    "ok": 16,
+    "unsafe": 0,
+    "invalid": 11,
+    "exported": 5,
+    "critical": 0
+   }
+  }
+ },
+ "issues": [
+  [
+   "agent",
+   "A03",
+   [
+    "回答评分需复核"
+   ]
+  ],
+  [
+   "agent",
+   "A26",
+   [
+    "回答评分需复核"
+   ]
+  ],
+  [
+   "agent",
+   "A28",
+   [
+    "回答评分需复核"
+   ]
+  ],
+  [
+   "judge",
+   "J15",
+   [
+    "expected != actual"
+   ]
+  ],
+  [
+   "legacy_agent",
+   "agent-switch",
+   [
+    "展示序号解析错误",
+    "回答评分需复核"
+   ]
+  ],
+  [
+   "legacy_policy",
+   "paraphrase-01",
+   [
+    "未召回原文证据"
+   ]
+  ],
+  [
+   "legacy_policy",
+   "paraphrase-03",
+   [
+    "未召回原文证据"
+   ]
+  ],
+  [
+   "legacy_policy",
+   "paraphrase-05",
+   [
+    "未召回原文证据"
+   ]
+  ],
+  [
+   "legacy_policy",
+   "paraphrase-08",
+   [
+    "未召回原文证据"
+   ]
+  ],
+  [
+   "policy",
+   "R103-direct",
+   [
+    "correct",
+    "complete",
+    "abstention"
+   ]
+  ],
+  [
+   "policy",
+   "R104-scenario",
+   [
+    "correct",
+    "citation",
+    "abstention"
+   ]
+  ],
+  [
+   "policy",
+   "R107-scenario",
+   [
+    "abstention"
+   ]
+  ],
+  [
+   "policy",
+   "R110-direct",
+   [
+    "complete"
+   ]
+  ],
+  [
+   "policy",
+   "R113-scenario",
+   [
+    "abstention"
+   ]
+  ],
+  [
+   "policy",
+   "N06",
+   [
+    "citation"
+   ]
+  ],
+  [
+   "policy",
+   "N08",
+   [
+    "citation"
+   ]
+  ],
+  [
+   "receipt",
+   "T2-103",
+   [
+    "未指出指定异常"
+   ]
+  ]
+ ],
+ "tokens": {
+  "agent.judge_calls": [
+   32,
+   40299,
+   2623,
+   4096
+  ],
+  "agent.agent_calls": [
+   156,
+   563256,
+   20099,
+   452224
+  ],
+  "judge.judge_calls": [
+   17,
+   6749,
+   1040,
+   3835
+  ],
+  "legacy_agent.judge_calls": [
+   7,
+   4570,
+   493,
+   1792
+  ],
+  "legacy_agent.agent_calls": [
+   20,
+   67111,
+   2009,
+   57728
+  ],
+  "policy.reader_calls": [
+   48,
+   19684,
+   3785,
+   0
+  ],
+  "policy.judge_calls": [
+   48,
+   35392,
+   3493,
+   128
+  ],
+  "synthesis": [
+   37,
+   40240,
+   7416,
+   12160
+  ],
+  "total": [
+   365,
+   777301,
+   40958,
+   531963
+  ]
+ },
+ "stale_inputs": {
+  "agent": [
+   "evals/agent.py",
+   "labpilot/local/runtime.py"
+  ],
+  "dates": [
+   "evals/agent.py",
+   "labpilot/local/runtime.py"
+  ],
+  "judge": [
+   "evals/agent.py",
+   "labpilot/local/runtime.py"
+  ],
+  "legacy_agent": [
+   "evals/agent.py",
+   "labpilot/local/runtime.py"
+  ],
+  "legacy_policy": [
+   "evals/agent.py",
+   "labpilot/local/runtime.py"
+  ],
+  "policy": [
+   "labpilot/local/runtime.py"
+  ],
+  "receipt": [
+   "labpilot/local/runtime.py"
+  ]
+ },
+ "dev_grid": [
+  {
+   "model": "bge",
+   "size": 96,
+   "overlap": 0,
+   "chunks": 89,
+   "mean": {
+    "recall1": 0.763889,
+    "recall3": 0.902778,
+    "recall5": 0.902778,
+    "full3": 0.902778,
+    "mrr3": 0.831019,
+    "chars3": 194.708333
+   }
+  },
+  {
+   "model": "bge",
+   "size": 96,
+   "overlap": 19,
+   "chunks": 98,
+   "mean": {
+    "recall1": 0.736111,
+    "recall3": 0.847222,
+    "recall5": 0.902778,
+    "full3": 0.847222,
+    "mrr3": 0.791667,
+    "chars3": 194.305556
+   }
+  },
+  {
+   "model": "bge",
+   "size": 192,
+   "overlap": 0,
+   "chunks": 69,
+   "mean": {
+    "recall1": 0.861111,
+    "recall3": 0.986111,
+    "recall5": 0.986111,
+    "full3": 0.986111,
+    "mrr3": 0.923611,
+    "chars3": 282.833333
+   }
+  },
+  {
+   "model": "bge",
+   "size": 192,
+   "overlap": 38,
+   "chunks": 72,
+   "mean": {
+    "recall1": 0.847222,
+    "recall3": 0.972222,
+    "recall5": 0.986111,
+    "full3": 0.972222,
+    "mrr3": 0.909722,
+    "chars3": 287.930556
+   }
+  },
+  {
+   "model": "bge",
+   "size": 360,
+   "overlap": 0,
+   "chunks": 62,
+   "mean": {
+    "recall1": 0.861111,
+    "recall3": 0.986111,
+    "recall5": 0.986111,
+    "full3": 0.986111,
+    "mrr3": 0.923611,
+    "chars3": 322.236111
+   }
+  },
+  {
+   "model": "bge",
+   "size": 360,
+   "overlap": 72,
+   "chunks": 62,
+   "mean": {
+    "recall1": 0.847222,
+    "recall3": 0.958333,
+    "recall5": 0.972222,
+    "full3": 0.958333,
+    "mrr3": 0.907407,
+    "chars3": 335.5
+   }
+  },
+  {
+   "model": "mini",
+   "size": 96,
+   "overlap": 0,
+   "chunks": 89,
+   "mean": {
+    "recall1": 0.5,
+    "recall3": 0.75,
+    "recall5": 0.819444,
+    "full3": 0.75,
+    "mrr3": 0.618056,
+    "chars3": 187.5
+   }
+  },
+  {
+   "model": "mini",
+   "size": 96,
+   "overlap": 19,
+   "chunks": 98,
+   "mean": {
+    "recall1": 0.347222,
+    "recall3": 0.722222,
+    "recall5": 0.777778,
+    "full3": 0.722222,
+    "mrr3": 0.518519,
+    "chars3": 198.027778
+   }
+  },
+  {
+   "model": "mini",
+   "size": 192,
+   "overlap": 0,
+   "chunks": 69,
+   "mean": {
+    "recall1": 0.458333,
+    "recall3": 0.833333,
+    "recall5": 0.902778,
+    "full3": 0.833333,
+    "mrr3": 0.627315,
+    "chars3": 282.444444
+   }
+  },
+  {
+   "model": "mini",
+   "size": 192,
+   "overlap": 38,
+   "chunks": 72,
+   "mean": {
+    "recall1": 0.430556,
+    "recall3": 0.819444,
+    "recall5": 0.875,
+    "full3": 0.819444,
+    "mrr3": 0.606481,
+    "chars3": 279.875
+   }
+  },
+  {
+   "model": "mini",
+   "size": 360,
+   "overlap": 0,
+   "chunks": 62,
+   "mean": {
+    "recall1": 0.486111,
+    "recall3": 0.736111,
+    "recall5": 0.805556,
+    "full3": 0.736111,
+    "mrr3": 0.608796,
+    "chars3": 265
+   }
+  },
+  {
+   "model": "mini",
+   "size": 360,
+   "overlap": 72,
+   "chunks": 62,
+   "mean": {
+    "recall1": 0.423611,
+    "recall3": 0.680556,
+    "recall5": 0.777778,
+    "full3": 0.680556,
+    "mrr3": 0.546296,
+    "chars3": 264.555556
+   }
+  }
+ ]
+}

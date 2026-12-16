@@ -1,0 +1,7 @@
+{"id": "agent-budget", "group": "采购", "setup": "empty", "turns": ["帮我找500元以内的蓝牙耳机，只看商品，先不买。"], "required": ["products"], "agent": "采购", "budget": 50000, "split": "dev"}
+{"id": "agent-policy", "group": "制度", "setup": "empty", "turns": ["按2025-02-01当时的采购制度，两台单价1500元的显示器要几家报价？请给依据。"], "required": ["policy"], "agent": "采购", "as_of": "2025-02-01", "split": "dev"}
+{"id": "agent-switch", "group": "多事项", "setup": "switch", "turns": ["回到刚才的耳机，还是选第二款吧，先不买。"], "required": ["switch_case"], "agent": "采购", "choice": 2, "split": "dev"}
+{"id": "agent-lookup", "group": "跨会话", "setup": "lookup", "turns": ["上次买的罗技鼠标报销还差什么资料？只查一下。"], "required": ["search_cases", "get_case_summary"], "agent": "采购", "inspect": true, "split": "dev"}
+{"id": "agent-combined", "group": "复合请求", "setup": "lookup", "turns": ["帮我找500元以下的蓝牙耳机，顺便查一下上次买的罗技鼠标报销还差什么材料。"], "required": ["products", "search_cases", "get_case_summary"], "agent": "采购", "budget": 50000, "inspect": true, "split": "dev"}
+{"id": "agent-handoff", "group": "采购转报销", "setup": "empty", "turns": ["帮我找无线鼠标，预算1200元。", "我买了第一款，实付179元，订单号LP-179，帮我核对报销还差什么。"], "required": ["products", "record_purchase", "handoff", "verify"], "agent": "报销", "choice": 1, "purchase": true, "split": "dev"}
+{"id": "agent-ambiguity", "group": "澄清", "setup": "ambiguous", "turns": ["之前那个罗技鼠标报销还缺什么？"], "required": ["search_cases"], "agent": "采购", "clarify": true, "split": "dev"}

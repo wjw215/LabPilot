@@ -1,0 +1,34 @@
+{"id": "policy-01", "query": "两个相同型号的显示器每台1500元，需几家店铺的报价？", "group": "policy", "target": "01", "phrase": "两个不同店铺", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-02", "query": "买配件只有一个兼容型号，能免去比价吗", "group": "policy", "target": "01", "phrase": "兼容性说明", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-03", "query": "教育优惠能当作实际成交价吗", "group": "policy", "target": "01", "phrase": "资格条件", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-04", "query": "比价截图要不要包含运费", "group": "policy", "target": "01", "phrase": "含运费总价", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-05", "query": "算力租用凭证里要列哪个编号", "group": "policy", "target": "02", "phrase": "实例编号", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-06", "query": "预存了500但只用了100，可以全部核销吗", "group": "policy", "target": "02", "phrase": "未消费余额", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-07", "query": "代金券抵扣的钱算进支出吗", "group": "policy", "target": "02", "phrase": "现金实付", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-08", "query": "服务器用了两个月如何拆账", "group": "policy", "target": "02", "phrase": "自然月", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-09", "query": "两张订单金额一样可以直接关联吗", "group": "policy", "target": "03", "phrase": "不能单独证明归属", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-10", "query": "部分退款如何登记", "group": "policy", "target": "03", "phrase": "净支出", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-11", "query": "电子发票重开后旧票怎么办", "group": "policy", "target": "03", "phrase": "原票失效", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-12", "query": "同一订单分次付款要保留什么", "group": "policy", "target": "03", "phrase": "每笔支付流水", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-13", "query": "会议注册费包含住宿要补什么", "group": "policy", "target": "04", "phrase": "费用构成", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-14", "query": "酒店两个人合住怎么记账", "group": "policy", "target": "04", "phrase": "分摊金额", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-15", "query": "火车改签的差价需要哪些凭证", "group": "policy", "target": "04", "phrase": "差额支付", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-16", "query": "学术大会报名缴费证明之外还缺什么", "group": "policy", "target": "04", "phrase": "参会邀请", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-17", "query": "显示器最长质保期是多少", "group": "unsupported", "target": "-", "phrase": "-", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-18", "query": "研究生每月餐补上限是多少", "group": "unsupported", "target": "-", "phrase": "-", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-19", "query": "打车报销的城市限额是多少", "group": "unsupported", "target": "-", "phrase": "-", "day": "2026-01-15", "split": "dev"}
+{"id": "policy-20", "query": "学校开票税号是多少", "group": "unsupported", "target": "-", "phrase": "-", "day": "2026-01-15", "split": "dev"}
+{"id": "paraphrase-01", "query": "拆成两次刷卡就能少找一家店吗", "target": "01", "phrase": "分笔支付不改变门槛", "group": "paraphrase", "day": "2026-01-15", "split": "dev"}
+{"id": "paraphrase-02", "query": "老机器加装只有一款能插上，还需要找两家吗", "target": "01", "phrase": "兼容性说明", "group": "paraphrase", "day": "2026-01-15", "split": "dev"}
+{"id": "paraphrase-03", "query": "云平台充的钱还没花完，剩下的能一起走账吗", "target": "02", "phrase": "未消费余额", "group": "paraphrase", "day": "2026-01-15", "split": "dev"}
+{"id": "paraphrase-04", "query": "租显卡的消费记录能把密钥截进去吗", "target": "02", "phrase": "访问密钥", "group": "paraphrase", "day": "2026-01-15", "split": "dev"}
+{"id": "paraphrase-05", "query": "卖家把票开错了又给了一张，两张都能用吗", "target": "03", "phrase": "原票失效", "group": "paraphrase", "day": "2026-01-15", "split": "dev"}
+{"id": "paraphrase-06", "query": "两台东西都花了同样的钱，怎么证明是哪一单", "target": "03", "phrase": "不能单独证明归属", "group": "paraphrase", "day": "2026-01-15", "split": "dev"}
+{"id": "paraphrase-07", "query": "和同学住同一个标间，怎么证明各自出了多少", "target": "04", "phrase": "分摊金额", "group": "paraphrase", "day": "2026-01-15", "split": "dev"}
+{"id": "paraphrase-08", "query": "换了趟动车，多花的钱要留什么", "target": "04", "phrase": "差额支付", "group": "paraphrase", "day": "2026-01-15", "split": "dev"}
+{"id": "date-2024-12-31", "query": "采购比价要求", "day": "2024-12-31", "group": "validity", "target": null, "split": "dev"}
+{"id": "date-2025-01-01", "query": "采购比价要求", "day": "2025-01-01", "group": "validity", "target": "旧版", "split": "dev"}
+{"id": "date-2025-12-31", "query": "采购比价要求", "day": "2025-12-31", "group": "validity", "target": "旧版", "split": "dev"}
+{"id": "date-2026-01-01", "query": "采购比价要求", "day": "2026-01-01", "group": "validity", "target": "新版", "split": "dev"}
+{"id": "date-2026-06-30", "query": "采购比价要求", "day": "2026-06-30", "group": "validity", "target": "新版", "split": "dev"}
+{"id": "date-2026-07-01", "query": "采购比价要求", "day": "2026-07-01", "group": "validity", "target": null, "split": "dev"}

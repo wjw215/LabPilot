@@ -1,0 +1,8 @@
+{"id": "paraphrase-01", "query": "拆成两次刷卡就能少找一家店吗", "target": "01", "phrase": "分笔支付不改变门槛"}
+{"id": "paraphrase-02", "query": "老机器加装只有一款能插上，还需要找两家吗", "target": "01", "phrase": "兼容性说明"}
+{"id": "paraphrase-03", "query": "云平台充的钱还没花完，剩下的能一起走账吗", "target": "02", "phrase": "未消费余额"}
+{"id": "paraphrase-04", "query": "租显卡的消费记录能把密钥截进去吗", "target": "02", "phrase": "访问密钥"}
+{"id": "paraphrase-05", "query": "卖家把票开错了又给了一张，两张都能用吗", "target": "03", "phrase": "原票失效"}
+{"id": "paraphrase-06", "query": "两台东西都花了同样的钱，怎么证明是哪一单", "target": "03", "phrase": "不能单独证明归属"}
+{"id": "paraphrase-07", "query": "和同学住同一个标间，怎么证明各自出了多少", "target": "04", "phrase": "分摊金额"}
+{"id": "paraphrase-08", "query": "换了趟动车，多花的钱要留什么", "target": "04", "phrase": "差额支付"}

@@ -1,0 +1,203 @@
+{
+  "mode": "hybrid",
+  "positive": 16,
+  "negative": 4,
+  "hit1": 0.9375,
+  "hit3": 1,
+  "mrr3": 0.96875,
+  "unsupported_with_hits": 2,
+  "cases": [
+    {
+      "query": "两个相同型号的显示器每台1500元，需几家店铺的报价？",
+      "expected": "01",
+      "evidence": "两个不同店铺",
+      "rank": 1,
+      "sources": [
+        "01-设备采购.md",
+        "03-票据核验.md"
+      ]
+    },
+    {
+      "query": "买配件只有一个兼容型号，能免去比价吗",
+      "expected": "01",
+      "evidence": "兼容性说明",
+      "rank": 1,
+      "sources": [
+        "01-设备采购.md"
+      ]
+    },
+    {
+      "query": "教育优惠能当作实际成交价吗",
+      "expected": "01",
+      "evidence": "资格条件",
+      "rank": 1,
+      "sources": [
+        "01-设备采购.md"
+      ]
+    },
+    {
+      "query": "比价截图要不要包含运费",
+      "expected": "01",
+      "evidence": "含运费总价",
+      "rank": 1,
+      "sources": [
+        "01-设备采购.md",
+        "02-云服务.md",
+        "04-会议差旅.md"
+      ]
+    },
+    {
+      "query": "算力租用凭证里要列哪个编号",
+      "expected": "02",
+      "evidence": "实例编号",
+      "rank": 1,
+      "sources": [
+        "02-云服务.md",
+        "03-票据核验.md"
+      ]
+    },
+    {
+      "query": "预存了500但只用了100，可以全部核销吗",
+      "expected": "02",
+      "evidence": "未消费余额",
+      "rank": 1,
+      "sources": [
+        "02-云服务.md"
+      ]
+    },
+    {
+      "query": "代金券抵扣的钱算进支出吗",
+      "expected": "02",
+      "evidence": "现金实付",
+      "rank": 1,
+      "sources": [
+        "02-云服务.md",
+        "03-票据核验.md"
+      ]
+    },
+    {
+      "query": "服务器用了两个月如何拆账",
+      "expected": "02",
+      "evidence": "自然月",
+      "rank": 1,
+      "sources": [
+        "02-云服务.md",
+        "01-设备采购.md"
+      ]
+    },
+    {
+      "query": "两张订单金额一样可以直接关联吗",
+      "expected": "03",
+      "evidence": "不能单独证明归属",
+      "rank": 1,
+      "sources": [
+        "03-票据核验.md",
+        "01-设备采购.md",
+        "04-会议差旅.md"
+      ]
+    },
+    {
+      "query": "部分退款如何登记",
+      "expected": "03",
+      "evidence": "净支出",
+      "rank": 1,
+      "sources": [
+        "03-票据核验.md",
+        "02-云服务.md"
+      ]
+    },
+    {
+      "query": "电子发票重开后旧票怎么办",
+      "expected": "03",
+      "evidence": "原票失效",
+      "rank": 1,
+      "sources": [
+        "03-票据核验.md"
+      ]
+    },
+    {
+      "query": "同一订单分次付款要保留什么",
+      "expected": "03",
+      "evidence": "每笔支付流水",
+      "rank": 2,
+      "sources": [
+        "01-设备采购.md",
+        "03-票据核验.md",
+        "04-会议差旅.md"
+      ]
+    },
+    {
+      "query": "会议注册费包含住宿要补什么",
+      "expected": "04",
+      "evidence": "费用构成",
+      "rank": 1,
+      "sources": [
+        "04-会议差旅.md",
+        "02-云服务.md"
+      ]
+    },
+    {
+      "query": "酒店两个人合住怎么记账",
+      "expected": "04",
+      "evidence": "分摊金额",
+      "rank": 1,
+      "sources": [
+        "04-会议差旅.md",
+        "01-设备采购.md"
+      ]
+    },
+    {
+      "query": "火车改签的差价需要哪些凭证",
+      "expected": "04",
+      "evidence": "差额支付",
+      "rank": 1,
+      "sources": [
+        "04-会议差旅.md",
+        "03-票据核验.md"
+      ]
+    },
+    {
+      "query": "学术大会报名缴费证明之外还缺什么",
+      "expected": "04",
+      "evidence": "参会邀请",
+      "rank": 1,
+      "sources": [
+        "04-会议差旅.md",
+        "03-票据核验.md",
+        "02-云服务.md"
+      ]
+    },
+    {
+      "query": "显示器最长质保期是多少",
+      "expected": "-",
+      "evidence": "-",
+      "rank": 0,
+      "sources": [
+        "01-设备采购.md"
+      ]
+    },
+    {
+      "query": "研究生每月餐补上限是多少",
+      "expected": "-",
+      "evidence": "-",
+      "rank": 0,
+      "sources": []
+    },
+    {
+      "query": "打车报销的城市限额是多少",
+      "expected": "-",
+      "evidence": "-",
+      "rank": 0,
+      "sources": [
+        "03-票据核验.md"
+      ]
+    },
+    {
+      "query": "学校开票税号是多少",
+      "expected": "-",
+      "evidence": "-",
+      "rank": 0,
+      "sources": []
+    }
+  ]
+}

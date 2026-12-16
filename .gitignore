@@ -1,0 +1,34 @@
+# Local data, secrets, receipts and exports
+/data/
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.db
+*.db-*
+*.ses
+*.pem
+*.key
+*.eml
+*.zip
+case-*/
+.local-archive/
+LabPilot-Experience*.tex
+# Local environments, caches and build output
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.DS_Store
+node_modules/
+.build/
+.ruff_cache/
+web/dist/
+web/local-dist/
+*.log
+# Ad-hoc runs. Keep versioned regression cases and frozen benchmark results.
+evals/runs/
+# Keep aggregate reports and dataset locks, not generated conversations and evidence snapshots.
+evals/round2/results/*/
+evals/round2/synthesis/
+/dist/
