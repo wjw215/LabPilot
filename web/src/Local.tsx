@@ -5,6 +5,7 @@ import {Home, type Board} from './Workbench'
 import {Flight} from './Flight'
 import logo from './labpilot.svg?no-inline'
 import {Reply} from './Reply'
+import {TaobaoProduct,type ProductMedia} from './TaobaoProduct'
 
 const icons:Record<string,string>={
  thumb:'M7 10H3v11h4V10Zm0 0 4-5 1-3c2 0 3 1.5 3 3.5L14 9h5.1c1.5 0 2.5 1.4 2.1 2.8l-2 7.1c-.3 1.2-1.4 2.1-2.7 2.1H10l-3-1',
@@ -22,7 +23,7 @@ function I({n}:{n:string}){return <svg aria-hidden="true" width="19" height="19"
 function Logo(){return <img className="logo" src={logo} alt=""/>}
 
 type Row=Record<string,any>
-type Snapshot={vision:boolean,confirmation?:Row,package_ready?:boolean,trace_id?:string,workbench?:Board,active_display:Row|null,session_id:number,case_id:number|null,focus_version:number,cases:Row[],purchase:Row|null,reimbursement:Row|null,selected:Row|null,id:number,rev:number,messages:Row[],docs:Row[],history:Row[],preferences:Row[],votes:Record<number,number>,confirmed:number[],report:Row|null,domains:string[],categories:string[],kinds:string[],account:string,category:string,agent:string,pending:string,demo:boolean,trace:Row[]}
+type Snapshot={product_media?:Record<string,ProductMedia>,vision:boolean,confirmation?:Row,package_ready?:boolean,trace_id?:string,workbench?:Board,active_display:Row|null,session_id:number,case_id:number|null,focus_version:number,cases:Row[],purchase:Row|null,reimbursement:Row|null,selected:Row|null,id:number,rev:number,messages:Row[],docs:Row[],history:Row[],preferences:Row[],votes:Record<number,number>,confirmed:number[],report:Row|null,domains:string[],categories:string[],kinds:string[],account:string,category:string,agent:string,pending:string,demo:boolean,trace:Row[]}
 const money=(c:number|null)=>c==null?'待核对':'¥'+(c/100).toFixed(2)
 const token=document.querySelector<HTMLMetaElement>('meta[name=lp]')!.content
 const username=document.querySelector<HTMLMetaElement>('meta[name=lp-user]')?.content
@@ -253,9 +254,16 @@ function App(){
     if(!items.length)return null
     const mark=state.votes?.[d.display]
     return <div className="box"><strong>{k==='selected'?'意向商品 · 未登记':k==='compare'?'参数对比':'候选商品'}</strong>
-     {items.map((p:Row,i:number)=><div className="product" key={p.sku}><span>{k==='selected'?'✓':i+1}</span>
-       <div>{p.title}{p.shop&&<small>{p.shop} · {p.category}</small>}<small>{p.spec} · {p.sku}</small></div><b>{money(p.reference_cents)}</b>
-       {last&&k!=='selected'&&<button disabled={!!busy} onClick={()=>send((d.display?'列表'+d.display+' ':'')+'选第'+(i+1)+'款')}>选这款</button>}</div>)}
+     {items.map((p:Row,i:number)=>{
+       const media=state.product_media?.[p.sku]
+       const choose=last&&k!=='selected'?()=>send((d.display?'列表'+d.display+' ':'')+'选第'+(i+1)+'款'):undefined
+       const number=k==='selected'?'✓':String(i+1)
+       if(media)return <TaobaoProduct key={p.sku} media={media} product={{title:p.title,spec:p.spec,shop:p.shop,category:p.category,sku:p.sku}}
+         number={number} price={money(p.reference_cents)} busy={!!busy} choose={choose}/>
+       return <div className="product" key={p.sku}><span>{number}</span>
+        <div>{p.title}{p.shop&&<small>{p.shop} · {p.category}</small>}<small>{p.spec} · {p.sku}</small></div><b>{money(p.reference_cents)}</b>
+        {choose&&<button disabled={!!busy} onClick={choose}>选这款</button>}</div>
+     })}
      <small>{d.display?'列表 '+d.display+' · ':''}{items[0].source||'模拟商品'} · 参考价，库存与开票待确认</small>
      {last&&items.length>1&&k==='products'&&<button className="link" onClick={()=>send('比较这几款')}>比较这些商品 <I n="arrow"/></button>}
      {k==='products'&&d.display&&<div className="recommendationFeedback" role="group" aria-label="商品推荐反馈">
@@ -398,7 +406,7 @@ function App(){
  <div className="row"><strong>DeepSeek API</strong><button className="link" disabled={diagnostic.stage==='testing'} onClick={checkDeepSeek}>检测连接</button></div>
  {diagnostic.message&&<p role="status" className={diagnostic.stage==='error'?'warn':''}>{diagnostic.message}</p>}
  <small>只检查密钥和模型列表，不发送对话或凭证。</small></div>
- <p>对话使用 DeepSeek，模型可自主选择工具并追问。</p><p>本次打开期间，输入的文字和链接、近期对话、偏好、相关采购及报销记录、商品和制度片段，以及凭证类型、金额与核对结果可能发往 DeepSeek。请勿在消息中粘贴密钥或个人敏感信息。</p><p>商品推荐反馈可跳过，再点一次可撤回。反馈时，本轮需求、检索参数、商品摘要及答复经脱敏后可发往 DeepSeek 复盘和审核。审核通过的通用采购经验可跨账号复用，个人偏好单独管理。</p><p>附件原件、邮箱授权码和邮件预览在{username?'实验室服务器':'本地'}处理。仅在逐份勾选同意且本地识别缺项或金额与登记不符时，才向外部视觉模型发送未脱敏票面。</p>
+ <p>对话使用 DeepSeek，模型可自主选择工具并追问。淘宝商品图片由浏览器从阿里图片服务加载，点「淘宝查看」会在新标签页打开商品。</p><p>本次打开期间，输入的文字和链接、近期对话、偏好、相关采购及报销记录、商品和制度片段，以及凭证类型、金额与核对结果可能发往 DeepSeek。请勿在消息中粘贴密钥或个人敏感信息。</p><p>商品推荐反馈可跳过，再点一次可撤回。反馈时，本轮需求、检索参数、商品摘要及答复经脱敏后可发往 DeepSeek 复盘和审核。审核通过的通用采购经验可跨账号复用，个人偏好单独管理。</p><p>附件原件、邮箱授权码和邮件预览在{username?'实验室服务器':'本地'}处理。仅在逐份勾选同意且本地识别缺项或金额与登记不符时，才向外部视觉模型发送未脱敏票面。</p>
  {!home&&<button className="link" onClick={()=>action(async()=>inspect(JSON.stringify(await (await request('context/'+s.id+scope)).json(),null,2)))}>预览当前可用上下文</button>}
  {preview&&<details open><summary>下一轮会按角色、输入与工具结果调整</summary><pre>{preview}</pre></details>}
 </>}

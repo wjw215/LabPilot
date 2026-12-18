@@ -123,12 +123,20 @@ def exact(path, query, max_yuan, category, top_k):
 def main():
     parser = argparse.ArgumentParser(description="导入 ShopSimulator Fine 商品快照")
     parser.add_argument("archive", type=Path)
+    parser.add_argument("--images-only", action="store_true", help="只补充图片地址，保留原商品库与向量索引")
     args = parser.parse_args()
     if hashlib.sha256(args.archive.read_bytes()).hexdigest() != DIGEST:
         parser.error("文件与已验证的 Fine 快照不一致，请检查版本和完整性")
+    if args.images_only and not DEFAULT.is_file():
+        parser.error("请先导入商品库")
+    from . import product_media
     with gzip.open(args.archive) as f:
-        products, variants = build_index(json.load(f), DEFAULT)
-    print(f"{SOURCE} · {products} 件商品 · {variants} 个规格 · {DEFAULT}")
+        rows = json.load(f)
+    if not args.images_only:
+        products, variants = build_index(rows, DEFAULT)
+        print(f"{SOURCE} · {products} 件商品 · {variants} 个规格 · {DEFAULT}")
+    product_media.build(rows, DEFAULT)
+    print("图片地址已保存", DEFAULT.with_suffix(".images.sqlite3"))
 
 
 if __name__ == "__main__":

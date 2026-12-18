@@ -102,6 +102,7 @@ async function run(){
  checkMarkdown()
  await say('按规定找几款无线鼠标')
  await wait(()=>doc.querySelectorAll('.product').length>=2)
+ assert(!doc.querySelector('.product img,.product a.originalLink'))
  const feedback=doc.querySelector('.recommendationFeedback')
  assert(feedback&&feedback.textContent.includes('此次商品推荐是否准确？'))
  const [yes,no]=feedback.querySelectorAll('button')

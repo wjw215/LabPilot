@@ -51,6 +51,26 @@ python -m labpilot.local.sku_index --workers 3
 | 入库商品 | 17,179 | 每件至少有一个标为可用、价格为正且标识与规格齐全的选项 |
 | 入库规格 | 160,218 | 存储规格标识和人民币分值 |
 
+## 商品图片与淘宝原页
+
+首次导入时，脚本会同时生成 `data/shopsim/catalog.images.sqlite3`。已经装过旧版商品库的用户可以在项目根目录运行以下命令，重新构建网页并重启服务。若已删除压缩包，先用[安装步骤](#安装与切换)中的 `curl` 命令重新下载。
+
+```sh
+.venv/bin/python -m labpilot.local.shopsim .build/shopsim/fine.json.gz --images-only
+npm --prefix web run build
+./app.command
+```
+
+图片库约 22 MB，只保存 17,179 条商品主图地址和 136,680 条规格图地址。补图不会改写商品库或触发 Qdrant 重新建索引。地址条数按商品和规格统计，多个规格可能使用同一张图。
+
+| 手机上的推荐卡片 | 点击缩略图后 |
+| --- | --- |
+| <img src="screenshots/taobao-mobile.png" width="320" alt="手机推荐卡片，价格、淘宝查看与选这款分开显示"> | <img src="screenshots/taobao-preview.png" width="340" alt="单盘 USB 款大图和规格说明"> |
+
+- 推荐、对比和意向卡片优先加载当前 SKU 的 160 × 160 缩略图。缺图或加载失败时尝试商品主图，主图也不可用时显示「暂无图片」。主图可能展示其他规格，选购时请核对文字说明。
+- 「淘宝查看」使用快照中的商品号和 SKU 号生成[淘宝商品链接](https://item.taobao.com/item.htm?id=717980338959&skuId=5006729564237)。没有图片库时链接仍可用。淘宝可能要求登录、变更商品或忽略预选规格。合成商品没有淘宝入口。
+- 缩略图按需加载，点开预览时才请求大图。浏览器直接访问 `img.alicdn.com` 或 `cbu01.alicdn.com`，不发送来源页地址，图片服务仍能看到访问者的 IP 和请求的图片路径。图片和原页链接仅用于网页展示，不随商品检索结果发给对话或反思模型。
+
 ## 每个 SKU 如何检索
 
 一个商品可以有多个 SKU，每个 SKU 对应一个具体规格。商品号用于同款去重，SKU 号用于检索、展示和登记。给定商品号或 SKU 号时直接查 SQLite，指定的 SKU 超出预算时不会换成别的规格。

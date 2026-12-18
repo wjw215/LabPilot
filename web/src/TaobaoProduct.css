@@ -1,0 +1,41 @@
+.taobaoProduct{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:17px;padding:17px 0;border-top:1px solid var(--line)}
+.photoSlot{align-self:start}
+.thumbnail{width:100%;aspect-ratio:1;border:1px solid var(--line);background:var(--base);overflow:hidden;padding:0;cursor:zoom-in;border-radius:13px}
+.thumbnail:disabled{opacity:1}
+.thumbnail img{width:100%;height:100%;object-fit:contain;transition:transform .23s ease}
+.thumbnail:hover img{transform:scale(1.06)}
+.thumbnail:hover:enabled{border-color:#abb4fa}
+.itemNumber{display:inline-grid;place-items:center;vertical-align:middle;margin:0 6px 2px 0;width:20px;height:20px;color:white;font-size:12px;font-weight:650;background:var(--gradient);border-radius:6px}
+.itemTitle{font-weight:600;line-height:1.48}
+.itemSpec{font-size:13px;color:var(--accent);margin:4px 0 2px}
+.itemInfo details{font-size:12px;line-height:1.5;color:var(--muted);margin:2px 0 0}
+.itemInfo summary{width:fit-content}
+.itemActions{display:flex;align-items:center;flex-direction:column;gap:5px;white-space:nowrap}
+.itemActions b{font-size:17px;line-height:1.4;font-variant-numeric:tabular-nums}
+.originalLink{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-size:13px;text-decoration:none;padding:3px 0}
+.originalLink:hover{text-decoration:underline;text-underline-offset:3px}
+.originalLink svg{transition:transform .18s}
+.originalLink:hover svg{transform:translate(1px,-1px)}
+.pickSku{background:var(--soft);color:var(--accent);font-size:13px;font-weight:600;padding:6px 17px}
+.pickSku:hover:enabled{background:var(--gradient);color:white}
+.noPhoto{font-size:12px;color:var(--muted)}
+.photoDialog{color:var(--ink);padding:0;max-width:min(92vw,620px);width:100%;max-height:90dvh;border:0;border-radius:18px;box-shadow:0 24px 90px #13182e40}
+.photoDialog[open]{animation:openPanel .18s ease-out}
+.photoDialog::backdrop{background:#101735a8}
+.photoDialog .closePhoto{position:absolute;right:12px;top:12px;padding:9px;background:white;box-shadow:0 1px 8px #151c4233;border-radius:50%}
+.photoDialog .closePhoto:hover{background:var(--soft)}
+.largePhoto{background:var(--base);display:grid;place-items:center;min-height:180px}
+.largePhoto img{width:100%;height:min(60dvh,620px);object-fit:contain}
+.photoCaption{padding:16px 20px;font-size:14px}
+.photoCaption small{margin:6px 0}
+@media(max-width:600px){
+ .taobaoProduct{grid-template-columns:76px minmax(0,1fr);gap:10px 13px;padding:16px 0 12px}
+ .itemSpec{text-wrap:balance}
+ .itemActions{grid-column:1/-1;flex-direction:row;gap:14px;flex-wrap:wrap}
+ .itemActions b{margin-right:auto}
+ .itemActions .originalLink{min-height:36px}
+ .pickSku{padding:8px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .thumbnail:hover img,.originalLink:hover svg{transform:none}
+}

@@ -30,7 +30,7 @@ from .runtime import Runtime, DEMO
 from .store import Store, dump
 from .tools import default_catalog, CATALOG, Select, PurchaseFields
 from .ledger import records
-from . import experience, sessions, confirmations, vision
+from . import experience, product_media, sessions, confirmations, vision
 
 DIST=ROOT/"web"/"local-dist"
 
@@ -134,7 +134,7 @@ def build(root,port=8212,resources=None,model_factory=DeepSeek,catalog=CATALOG,p
             return JSONResponse({"detail":"请求太大，请拆分材料"},413)
         response=await call_next(request)
         response.headers.update({"Cache-Control":"no-store","X-Content-Type-Options":"nosniff",
-            "Content-Security-Policy":"default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'",
+            "Content-Security-Policy":"default-src 'self'; img-src 'self' https://img.alicdn.com https://cbu01.alicdn.com; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'",
             "Referrer-Policy":"no-referrer"})
         return response
 
@@ -183,11 +183,13 @@ def build(root,port=8212,resources=None,model_factory=DeepSeek,catalog=CATALOG,p
                 categories=CATEGORIES,kinds=KINDS,preferences=db.preferences(),domains=list(providers()),
                 demo=policies==DEMO,vision=vision.enabled(),account=account.address if account else "")
 
-    def view(rt):
+    def view(rt, *, current_reply=None):
         db=rt.store
         history=sidebar(db)
         messages=[dict(json.loads(r["body"]),case_id=r["task"]) for r in db.db.execute(
             "SELECT task,body FROM dialogue WHERE session_id=? ORDER BY id",(rt.session_id,))]
+        if current_reply and messages and messages[-1]["text"]==current_reply[0]:
+            messages[-1].update(cards=rt.cards,reply=current_reply[1])
         state=rt.state
         account=current.get().account
         docs=db.documents(state["docs"])
@@ -198,6 +200,7 @@ def build(root,port=8212,resources=None,model_factory=DeepSeek,catalog=CATALOG,p
             workbench=sessions.workbench(db.db, rt.policy_dir),
             history=history,cases=sessions.related(db.db,rt.session_id),
             messages=messages,docs=docs,votes=experience.votes(db.db,messages),
+            product_media=product_media.for_messages(rt.catalog,messages),
             active_display=(dict(display=state["display"],items=db.products(rt.id,state["display"]))
                             if state.get("display") and not book.get("purchase") else None),
             **book, selected=state.get("selected"),
@@ -482,12 +485,10 @@ def build(root,port=8212,resources=None,model_factory=DeepSeek,catalog=CATALOG,p
                             require(not raw,"请单独确认预览材料")
                             uploads=current.get().reviewed(rt,ticket,ids)
                     reply=rt.turn(text,rawfiles=uploads,expense_type=category or None)
-                    result=view(rt)
+                    result=view(rt,current_reply=(text,reply))
                     # A command response may initiate one download. History and page loads never do.
                     if rt.package_path and result["package_ready"]:
                         result["download_package"] = True
-                    if result["messages"] and result["messages"][-1]["text"]==text:
-                        result["messages"][-1].update(cards=rt.cards,reply=reply)
                     if trace_id():
                         result["trace_id"]=trace_id()
                     emit("done",result)

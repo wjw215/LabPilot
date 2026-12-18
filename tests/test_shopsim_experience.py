@@ -244,3 +244,54 @@ def test_real_snapshot_replay(tmp_path,monkeypatch):
     assert not tools.catalog_search(shopsim.DEFAULT,"P717980338959 Type-C",100)
     assert not tools.catalog_search(shopsim.DEFAULT,"P717980338959",98)
     assert tools.catalog_search(shopsim.DEFAULT,"我想要一款硬盘盒。")
+
+
+def test_taobao_media_import_and_history(tmp_path, monkeypatch):
+    import gzip
+    import hashlib
+    from labpilot.local import product_media
+    from labpilot.local.sku_index import fingerprint
+
+    main = "https://img.alicdn.com/imgextra/a.jpg"
+    spec = "https://cbu01.alicdn.com/imgextra/b..b.png"
+    row = listing(1234,"硬盘底座","硬盘盒",("双盘",179),("单盘",99),("无图",110))
+    row["images"] = ["https://img.alicdn.com.attacker.invalid/one.jpg",main]
+    variants = row["customization_options"]["规格"]
+    variants[1]["image"] = spec
+    variants[2]["image"] = "https://img.alicdn.com@other.invalid/image.jpg"
+    archive = tmp_path/"fixture.gz"
+    archive.write_bytes(gzip.compress(json.dumps([row]).encode()))
+    path = tmp_path/"catalog.sqlite3"
+    monkeypatch.setattr(shopsim,"DEFAULT",path)
+    monkeypatch.setattr(shopsim,"DIGEST",hashlib.sha256(archive.read_bytes()).hexdigest())
+    monkeypatch.setattr("sys.argv",["shopsim",str(archive)])
+    shopsim.main()
+    image_db = path.with_suffix(".images.sqlite3")
+    assert image_db.is_file()
+    before = fingerprint(path)
+    product = tools.catalog_search(path,"P1234-S2")[0]
+    assert "alicdn" not in str(product) and "taobao.com" not in str(product)
+    expected = dict(main=main,spec=spec,url="https://item.taobao.com/item.htm?id=1234&skuId=2")
+    for kind in ("compare","selected"):
+        card = product if kind=="selected" else dict(items=[product])
+        assert product_media.for_messages(path,[dict(cards=[(kind,card)])])=={"P1234-S2":expected}
+    items = [tools.catalog_search(path,"P1234-S3")[0],dict(product,source="模拟商品"),
+             dict(product,sku="P1234-S1&other=1"),dict(product,product_id="P9999")]
+    media = product_media.for_messages(path,[dict(cards=[("products",dict(items=items))])])
+    assert list(media)==["P1234-S3"] and media["P1234-S3"]["main"]==main
+    assert media["P1234-S3"]["spec"] is None
+
+    with client(tmp_path/"workspace",catalog=path,
+                model_factory=lambda *_:scripted(call("products",query="P1234-S2"),"已找到")) as c:
+        page=c.get("/")
+        assert "img-src 'self' https://img.alicdn.com https://cbu01.alicdn.com;" in page.headers["content-security-policy"]
+        state=send(c,c.post("/api/new",json={}).json(),"找 P1234-S2")["value"]
+        assert state["product_media"]=={"P1234-S2":expected}
+        assert "alicdn" not in str(state["messages"])
+        params={"session_id":state["session_id"]}
+        image_db.rename(tmp_path/"old-images.sqlite3")
+        assert c.get("/api/state",params=params).json()["product_media"]=={"P1234-S2":{"url":expected["url"]}}
+        monkeypatch.setattr("sys.argv",["shopsim",str(archive),"--images-only"])
+        shopsim.main()
+        assert fingerprint(path)==before
+        assert c.get("/api/state",params=params).json()["product_media"]==state["product_media"]

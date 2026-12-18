@@ -114,11 +114,11 @@ footer{flex:none;padding-bottom:13px}
 .box>strong{display:block;margin-bottom:10px}
 .row{justify-content:space-between}
 .box button.row{width:100%}
-.product{display:grid;grid-template-columns:25px minmax(0,1fr) auto auto;gap:9px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.product span{text-align:center;color:var(--accent);background:var(--soft);border-radius:8px}
-.product button,.link{font-size:13px;color:var(--accent);font-weight:550}
-.product button{background:var(--soft)}
-.product button:hover:enabled{background:var(--gradient);color:white}
+.product:not(.taobaoProduct){display:grid;grid-template-columns:25px minmax(0,1fr) auto auto;gap:9px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.product>span{text-align:center;color:var(--accent);background:var(--soft);border-radius:8px}
+.product:not(.taobaoProduct) button,.link{font-size:13px;color:var(--accent);font-weight:550}
+.product:not(.taobaoProduct) button{background:var(--soft)}
+.product:not(.taobaoProduct) button:hover:enabled{background:var(--gradient);color:white}
 .link{margin-top:7px}
 .warn,.notice{color:#90451d}
 .warn{margin-top:4px}
@@ -179,8 +179,8 @@ footer{flex:none;padding-bottom:13px}
  .flight{width:192px}
  .prompts{gap:9px;margin:16px 0}
  .prompts button{padding:9px 13px;font-size:13px}
- .product{grid-template-columns:22px 1fr auto}
- .product button{grid-column:2/-1}
+ .product:not(.taobaoProduct){grid-template-columns:22px 1fr auto}
+ .product:not(.taobaoProduct) button{grid-column:2/-1}
  .box{padding:14px}
  .answer{display:block}
  .answer>.logo{width:25px;height:25px;margin-bottom:6px}
