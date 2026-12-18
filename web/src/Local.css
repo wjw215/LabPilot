@@ -207,3 +207,11 @@ footer{flex:none;padding-bottom:13px}
  *,*::before,*::after{transition:none!important;animation:none!important}
  button:enabled:hover,button:enabled:active,button:enabled:hover svg{transform:none!important}
 }
+
+.recommendationFeedback{display:flex;align-items:center;gap:5px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.recommendationFeedback span{margin-right:3px}
+.recommendationFeedback button{padding:7px;border-radius:50%;color:var(--muted)}
+.recommendationFeedback button:last-child svg{transform:rotate(180deg)}
+.recommendationFeedback button:hover:enabled{background:var(--soft);color:var(--accent);transform:translateY(-2px)}
+.recommendationFeedback button[aria-pressed=true]{background:var(--gradient);color:white;box-shadow:0 3px 9px #4a51cc35}
+@media(prefers-reduced-motion:reduce){.recommendationFeedback button{transition:none}}

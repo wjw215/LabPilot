@@ -94,3 +94,10 @@ LAB_TEST_REDIS_BIN="$(command -v redis-server)" .venv/bin/python -m pytest -q te
 ```
 
 默认使用支持Lua的模拟Redis。提供Redis二进制路径后，测试启动独立临时进程，仅使用Unix套接字。前端联调可在两个终端分别运行 `LAB_UI_SERVER=1 .venv/bin/python -m tests.local_ui_server` 和 `LAB_UI_SERVER=1 npm --prefix web test`。测试用户和脚本模型仅在临时工作区使用。
+
+
+### 通用采购经验
+
+部署前按 [ShopSimulator 指南](ShopSimulator.md) 建立 SKU 索引。嵌入式 Qdrant 对目录加独占锁，同一索引建议仅由一个服务进程打开。多进程竞争时未拿到索引的进程降级为关键词检索，具体状态见检索诊断。
+
+同一服务根目录下的账号共用 `experience.sqlite3` 和 `experience.qdrant`。共享内容包括随机事件标识、版本、处理状态、经审核的通用采购经验和向量。请将经验库和向量目录一同纳入备份与访问控制。个人偏好、对话、推荐列表、对应的投票状态仍留在账号目录。用户可在原列表撤回自己的反馈。旧版类目投票不会转入共享库。

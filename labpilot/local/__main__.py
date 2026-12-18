@@ -18,7 +18,7 @@ from .model import DeepSeek
 from .runtime import Runtime, DEMO
 from .store import Store, dump
 from . import sessions, confirmations
-from .tools import CATALOG
+from .tools import default_catalog
 
 HELP = """/new 新对话   /sessions 对话列表   /session 编号 切换对话
 /case 在本对话新建事项   /list 事项列表   /use 编号 在本对话切换事项   /show 当前事项
@@ -71,7 +71,7 @@ def main():
     p = argparse.ArgumentParser(description="LabPilot 个人终端")
     p.add_argument("message",nargs="?")
     p.add_argument("--root",type=Path,default=ROOT/"data"/"local")
-    p.add_argument("--catalog",type=Path,default=CATALOG)
+    p.add_argument("--catalog",type=Path,default=default_catalog())
     p.add_argument("--policies",type=Path,default=default_folder(DEMO))
     p.add_argument("--file",action="append",type=Path,default=[])
     p.add_argument("--allow-dir",type=Path)

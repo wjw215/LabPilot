@@ -3,7 +3,7 @@ import json
 import os
 import fcntl
 import sqlite3
-from . import tracing
+from . import tracing, experience
 import stat
 from pathlib import Path
 
@@ -51,6 +51,7 @@ class Store:
                 if not ledger.installed(self.db):
                     ledger.backup(self.db,root)
                     self.bootstrap()
+        experience.initialize(self.db)
         if not self.db.execute("SELECT 1 FROM sqlite_master WHERE name='case_index'").fetchone():
             initialize(self.db)
 

@@ -20,7 +20,7 @@
 
 示例制度和凭证为虚构数据。合成商品只展示在库的人民币规格，每个型号展示排序最靠前的合规规格及其参考价，开票能力未知。样本中的实付金额是 159 元，与参考价不同。示例仅演示凭证内部核对，不能证明商品归属或学校一定准予报销。
 
-商品默认来自项目内的 examples/catalog-v3.jsonl。可用 --catalog 指定另一处 Globex v3 文件。可用 --policies 指定本地 PDF、Markdown 或 TXT 制度目录。原始附件在登记前暂存于本地SQLite，登记后保存在用户目录，没有加密。仅添加明确指定的文件，不自动扫描目录。文本、PDF、PNG、JPEG 均限 8 MB，图片识别依赖本地 OCR。支持 CSV、XLSX 和 EML，见[使用指南](Local.md)。
+启动时优先使用已经安装的 [ShopSimulator 淘宝快照](ShopSimulator.md)，否则使用自带的合成商品库。要复现上述合成示例，可运行 `./local.command --catalog examples/catalog-v3.jsonl`。终端沿用当前工作区的通用采购经验，可在网页版提交或撤回对推荐的反馈。可用 --policies 指定本地 PDF、Markdown 或 TXT 制度目录。原始附件在登记前暂存于本地SQLite，登记后保存在用户目录，没有加密。仅添加明确指定的文件，不自动扫描目录。文本、PDF、PNG、JPEG 均限 8 MB，图片识别依赖本地 OCR。支持 CSV、XLSX 和 EML，见[使用指南](Local.md)。
 
 建档、登记已购与到账需要核对确认单后输入 /confirm，也可输入 /cancel 取消。仅网页提供逐份授权外部视觉补识。
 

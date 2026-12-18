@@ -57,7 +57,7 @@ def build(root, origin, *, limits=None, model_factory=web.DeepSeek, catalog=web.
                 with closing(Store(folder)) as store:
                     store.db.execute("PRAGMA journal_mode=WAL")
                 child = web.build(folder, model_factory=model_factory,
-                                  catalog=catalog, policies=policies,
+                                  catalog=catalog, policies=policies, experience_dir=root,
                                   server=Workspace(uid, escape(name), limits))
                 workspaces[uid] = child
             return workspaces[uid]

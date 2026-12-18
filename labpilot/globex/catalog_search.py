@@ -270,7 +270,13 @@ class CatalogSearchUseCase:
                 logger.warning("Hybrid 向量侧不可用：%s", type(err).__name__)
                 return None
         lexical_hits, vector_hits = await asyncio.gather(lexical(), vector())
-        # 硬约束先于候选截断，BM25会扫描当前小目录的全部词项命中。
+        return await self.rank_hybrid(spec, lexical_hits, vector_hits, diagnostics)
+
+    async def rank_hybrid(self, spec, lexical_hits, vector_hits, diagnostics):
+        """Shared filtering, fusion, cross-encoding and canonical grouping for indexed candidates."""
+        diagnostics.update(lexical_weight=self._fusion_weights[0], vector_weight=self._fusion_weights[1])
+        diagnostics["candidate_limit"] = max(self._recall_candidates, spec.top_k * 4)
+        # 硬约束先于候选截断。
         rejected = []
         def eligible(ranking):
             result = []
@@ -282,7 +288,7 @@ class CatalogSearchUseCase:
                     rejected.append(self._to_rejected(product, spec, reason))
             return result
         lexical_hits = eligible(lexical_hits)[:diagnostics["candidate_limit"]]
-        vector_eligible = eligible(vector_hits or [])
+        vector_eligible = eligible(vector_hits or [])[:diagnostics["candidate_limit"]]
         # 单路故障时保留健康侧，不让零权重把降级结果清空。
         weights = self._fusion_weights if vector_hits is not None else (1.0, 0.0)
         scored = reciprocal_rank_fusion(lexical_hits, vector_eligible, weights=weights)

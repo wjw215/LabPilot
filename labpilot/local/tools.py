@@ -1,5 +1,6 @@
 """Read-only catalog and policy tools. Receipt originals never enter model messages."""
 from .products import catalog_search  # re-export
+from .shopsim import DEFAULT as SHOPSIM
 from .expenses import service_or_trip
 from .history import SearchCases
 
@@ -11,6 +12,10 @@ from ..domain import ROOT, review
 from .validity import retrieve, today
 
 CATALOG = ROOT / "examples" / "catalog-v3.jsonl"
+
+
+def default_catalog():
+    return SHOPSIM if SHOPSIM.is_file() else CATALOG
 
 
 class Args(BaseModel):
@@ -36,7 +41,7 @@ class Policy(Query):
 
 class Products(Query):
     max_yuan: int | float | None = Field(default=None, gt=0, le=10000000, allow_inf_nan=False)
-    category: str | None = Field(default=None, max_length=40, description="目录一级类目，可省略")
+    category: str | None = Field(default=None, max_length=40, description="仅在明确知道目录类目名时提供，否则省略")
     ship_to: str | None = Field(default=None, description="收货目的地二位码")
     excluded_material_tags: list[str] = Field(default_factory=list)
     required_material_tags: list[str] = Field(default_factory=list)

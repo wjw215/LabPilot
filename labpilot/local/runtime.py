@@ -13,7 +13,7 @@ from ..domain import ROOT, require
 from .validity import DATE, files as policy_files, signature, retrieve, query_day, today
 from .history import SearchCases, ranked, match_attachment
 from .orchestration import run_turn, system_prompt
-from . import guards, confirmations, context, assessments, reads, sessions, tracing, school, package
+from . import experience, guards, confirmations, context, assessments, reads, sessions, tracing, school, package
 from functools import partial
 from .resources import Resources, AuthorizedFiles, expand
 from .expenses import category, CATEGORIES
@@ -48,6 +48,7 @@ def check_position(text, items, sku):
 class Runtime:
     def __init__(self, store, task=None, model=None, catalog=CATALOG, policy_dir=DEMO, resources=None, emit=None, check=None, *, session_id=None, focus_version=None):
         self.store = store
+        self.experience_path = store.root / "experience.sqlite3"
         self.session_id, task, self.focus_version = sessions.open_session(store.db,task,session_id)
         require(focus_version is None or focus_version==self.focus_version,"本对话已切换事项，请刷新",409)
         self.id, self.rev, self.state = store.load(task,self.session_id)
@@ -307,8 +308,13 @@ class Runtime:
             s["policy_signature"]=stamp
             s["policy_source"] = str(self.policy_dir.resolve())
         elif name == "products":
-            items = self.reads[name].result() if name in self.reads else catalog_search(self.catalog, *data.search_args())
-            result = {"source":"本地模拟商品", "items":items}
+            if name in self.reads:
+                items = self.reads[name].result()
+            else:
+                items = catalog_search(self.catalog, *data.search_args())
+            source = getattr(items, "diagnostics", {}).get("source", experience.SAMPLE)
+            result = dict(source=source, items=items, query=data.query, max_yuan=data.max_yuan,
+                          search_args=data.model_dump(exclude_none=True))
             if getattr(items,"diagnostics",None):
                 self.events.append(dict(retrieval=items.diagnostics))
                 for key in ("filtered_out","missing_identifiers","existence_checked"):
@@ -449,6 +455,11 @@ class Runtime:
         ctx["status"] = s["status"]
         ctx["category"]=s["category"]
         ctx["category_locked"]=bool(s.get("category_locked"))
+        if s["agent"]=="采购":
+            advice = experience.retrieve(self.experience_path,text)
+            if advice:
+                ctx["procurement_lessons"] = advice
+                self.events.append(dict(recalled_lessons=len(advice)))
         ctx["preferences"]=[p["text"] for p in self.store.preferences()[:6]]
         ctx["summary"]=s.get("summary","")
         ctx["resumed"]=self.resumed

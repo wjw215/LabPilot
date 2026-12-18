@@ -102,6 +102,16 @@ async function run(){
  checkMarkdown()
  await say('按规定找几款无线鼠标')
  await wait(()=>doc.querySelectorAll('.product').length>=2)
+ const feedback=doc.querySelector('.recommendationFeedback')
+ assert(feedback&&feedback.textContent.includes('此次商品推荐是否准确？'))
+ const [yes,no]=feedback.querySelectorAll('button')
+ assert(yes.getAttribute('aria-label')==='准确'&&no.getAttribute('aria-label')==='不准确')
+ for(const target of [no,yes,yes]){
+   const was=target.getAttribute('aria-pressed')
+   target.click()
+   await wait(()=>target.getAttribute('aria-pressed')!==was&&!target.disabled)
+ }
+ assert(!feedback.querySelector('[aria-pressed=true]'))
  await click('登记已购商品')
  const picker=doc.querySelector('select[name=sku]')
  assert(picker&&picker.options.length>=3&&!picker.value)

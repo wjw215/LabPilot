@@ -7,7 +7,7 @@ from pathlib import Path
 import uvicorn
 
 from ..domain import ROOT
-from ..local.web import CATALOG, DEMO, DIST, default_folder
+from ..local.web import default_catalog, DEMO, DIST, default_folder
 from .accounts import Accounts
 from .app import build
 from .leases import Limits
@@ -23,7 +23,7 @@ def main():
     serve = commands.add_parser("serve")
     serve.add_argument("--origin", required=True)
     serve.add_argument("--port", type=int, default=8213)
-    serve.add_argument("--catalog", type=Path, default=CATALOG)
+    serve.add_argument("--catalog", type=Path, default=default_catalog())
     serve.add_argument("--policies", type=Path, default=default_folder(DEMO))
     serve.add_argument("--total", type=int, default=8)
     serve.add_argument("--per-user", type=int, default=2)

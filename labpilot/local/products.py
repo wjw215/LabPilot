@@ -1,4 +1,4 @@
-"""LabPilot 与 Globex 的适配层。候选、过滤、排序、去重由原检索用例负责。"""
+"""Local catalog adapters. JSONL uses Globex, SQLite uses ShopSimulator."""
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
 from contextvars import copy_context
@@ -21,6 +21,7 @@ from ..globex.repository import InMemoryProductRepository
 from ..globex.tariff_schedule import TariffSchedule
 from ..retrieval import cross_encoder
 from .tracing import span
+from . import shopsim, sku_retrieval
 
 log = logging.getLogger(__name__)
 LIMIT = ProductSearchSpec.top_k
@@ -29,17 +30,19 @@ _worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="globex-catalog")
 
 
 class Results(list):
-    def __init__(self, response):
-        super().__init__(_item(card, response["recall_strategy"]) for card in response["hits"])
-        self.diagnostics = {k:v for k,v in response.items() if k != "hits"}
+    def __init__(self, items, diagnostics):
+        super().__init__(items)
+        self.diagnostics = diagnostics
 
 
 def _item(card, method):
     sku = next(s for s in card["skus"] if s["sku_id"] == card["default_sku_id"])
     item = dict(product=card["canonical_product_id"] or card["product_id"],
                 product_id=card["product_id"], sku=sku["sku_id"], title=card["title"],
-                spec=sku["spec"], reference_cents=round(card["price_major"]*100),
+                spec=sku["spec"], category=card["category"], reference_cents=round(card["price_major"]*100),
                 invoice="未知", method=method)
+    if "shop" in card:
+        item.update(source=shopsim.SOURCE, shop=card["shop"])
     if "landed_price" in card:
         item["landed_price"] = card["landed_price"]
     return item
@@ -107,6 +110,9 @@ def index_settings(digest, cache):
 
 
 async def _execute(path, spec):
+    if path.suffix == ".sqlite3":
+        return await sku_retrieval.search(path, spec)
+    await sku_retrieval.close_index()
     repo, digest = load_catalog(path)
     cache = os.getenv("LAB_MODEL_CACHE")
     index = embedder = reranker = None
@@ -146,12 +152,23 @@ def _run(path, spec):
 @span("retrieval.catalog", "retriever")
 def catalog_search(path, query, max_yuan=None, category=None, ship_to=None,
                    excluded_material_tags=(), required_material_tags=(), top_k=LIMIT):
-    require(path.is_file(), "未找到本地商品库，请指定 catalog-v3.jsonl")
+    require(path.is_file(), "未找到本地商品库，请检查 --catalog 路径")
     require(query.strip() and len(query)<=100, "请描述想找的商品或用途")
     require(not ship_to or ship_to in TariffSchedule(ExchangeRateTable()).supported_destinations(),
             "暂不支持该收货目的地")
-    spec = ProductSearchSpec(normalized_query=query, category=_normalize_category(category,query),
+    if path.suffix == ".sqlite3":
+        require(not (ship_to or excluded_material_tags or required_material_tags),
+                "淘宝快照缺少配送与材质验证信息，无法核实这些条件")
+        query = shopsim.normalize_query(query)
+        require(query, "请描述想找的商品或用途")
+        if shopsim.IDENTIFIER.search(query):
+            return Results(*shopsim.exact(path, query, max_yuan, category, top_k))
+    else:
+        category = _normalize_category(category,query)
+    spec = ProductSearchSpec(normalized_query=query, category=category,
                              price_max_major=max_yuan, ship_to=ship_to, top_k=top_k,
                              excluded_material_tags=excluded_material_tags,
                              required_material_tags=required_material_tags)
-    return Results(_worker.submit(copy_context().run, _run, path, spec).result())
+    response = _worker.submit(copy_context().run, _run, path, spec).result()
+    return Results((_item(card, response["recall_strategy"]) for card in response["hits"]),
+                   {k:v for k,v in response.items() if k != "hits"})

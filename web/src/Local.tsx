@@ -7,6 +7,7 @@ import logo from './labpilot.svg?no-inline'
 import {Reply} from './Reply'
 
 const icons:Record<string,string>={
+ thumb:'M7 10H3v11h4V10Zm0 0 4-5 1-3c2 0 3 1.5 3 3.5L14 9h5.1c1.5 0 2.5 1.4 2.1 2.8l-2 7.1c-.3 1.2-1.4 2.1-2.7 2.1H10l-3-1',
  home:'M3 10 12 3l9 7v10H3zM9 20v-7h6v7',check:'m5 12 4 4L19 6',
  pin:'M8 3h8l-1 8 4 4H5l4-4zM12 15v6',more:'M5 12h.1M12 12h.1M19 12h.1',
  pen:'m4 16 12-12 4 4L8 20H4zM14 6l4 4',trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7',
@@ -21,7 +22,7 @@ function I({n}:{n:string}){return <svg aria-hidden="true" width="19" height="19"
 function Logo(){return <img className="logo" src={logo} alt=""/>}
 
 type Row=Record<string,any>
-type Snapshot={vision:boolean,confirmation?:Row,package_ready?:boolean,trace_id?:string,workbench?:Board,active_display:Row|null,session_id:number,case_id:number|null,focus_version:number,cases:Row[],purchase:Row|null,reimbursement:Row|null,selected:Row|null,id:number,rev:number,messages:Row[],docs:Row[],history:Row[],preferences:Row[],confirmed:number[],report:Row|null,domains:string[],categories:string[],kinds:string[],account:string,category:string,agent:string,pending:string,demo:boolean,trace:Row[]}
+type Snapshot={vision:boolean,confirmation?:Row,package_ready?:boolean,trace_id?:string,workbench?:Board,active_display:Row|null,session_id:number,case_id:number|null,focus_version:number,cases:Row[],purchase:Row|null,reimbursement:Row|null,selected:Row|null,id:number,rev:number,messages:Row[],docs:Row[],history:Row[],preferences:Row[],votes:Record<number,number>,confirmed:number[],report:Row|null,domains:string[],categories:string[],kinds:string[],account:string,category:string,agent:string,pending:string,demo:boolean,trace:Row[]}
 const money=(c:number|null)=>c==null?'待核对':'¥'+(c/100).toFixed(2)
 const token=document.querySelector<HTMLMetaElement>('meta[name=lp]')!.content
 const username=document.querySelector<HTMLMetaElement>('meta[name=lp-user]')?.content
@@ -104,6 +105,7 @@ function App(){
      window.removeEventListener('resize',onResize)
    }
  },[])
+ const [voting,setVoting]=useState(false)
  const [preview,inspect]=useState('')
  const [diagnostic,setDiagnostic]=useState<{stage:'idle'|'testing'|'ok'|'error',message:string}>({stage:'idle',message:''})
  async function checkDeepSeek(){
@@ -209,6 +211,14 @@ function App(){
      show('')
    }).finally(()=>{active.current=false;manage(false)})
  }
+ function vote(display:number,value:number){
+   setVoting(true)
+   void action(async()=>{
+     const body={session_id:state.session_id,display,vote:value}
+     const {vote}=await (await request('recommendation-feedback',body)).json()
+     set(prev=>prev&&prev.session_id===state.session_id?{...prev,votes:{...prev.votes,[display]:vote}}:prev)
+   }).finally(()=>setVoting(false))
+ }
  function settings(){show('设置')}
  function change(key:number,op:string,fields:Row={}){void action(async()=>{
    update(await (await request('change/'+state.id+scope,{rev:state.rev,key,action:op,...fields})).json());show('')
@@ -241,12 +251,22 @@ function App(){
    if(k==='products'||k==='compare'||k==='selected'){
     const items=k==='selected'?[d]:d.items
     if(!items.length)return null
-    return <div className="box"><strong>{k==='selected'?'意向商品 · 未登记':k==='compare'?'参数对比':'推荐商品'}</strong>
+    const mark=state.votes?.[d.display]
+    return <div className="box"><strong>{k==='selected'?'意向商品 · 未登记':k==='compare'?'参数对比':'候选商品'}</strong>
      {items.map((p:Row,i:number)=><div className="product" key={p.sku}><span>{k==='selected'?'✓':i+1}</span>
-       <div>{p.title}<small>{p.spec} · {p.sku}</small></div><b>{money(p.reference_cents)}</b>
+       <div>{p.title}{p.shop&&<small>{p.shop} · {p.category}</small>}<small>{p.spec} · {p.sku}</small></div><b>{money(p.reference_cents)}</b>
        {last&&k!=='selected'&&<button disabled={!!busy} onClick={()=>send((d.display?'列表'+d.display+' ':'')+'选第'+(i+1)+'款')}>选这款</button>}</div>)}
-     <small>{d.display?'列表 '+d.display+' · ':''}模拟商品 · 价格仅供参考，开票信息待确认</small>
-     {last&&items.length>1&&k==='products'&&<button className="link" onClick={()=>send('比较这几款')}>比较这些商品 <I n="arrow"/></button>}</div>
+     <small>{d.display?'列表 '+d.display+' · ':''}{items[0].source||'模拟商品'} · 参考价，库存与开票待确认</small>
+     {last&&items.length>1&&k==='products'&&<button className="link" onClick={()=>send('比较这几款')}>比较这些商品 <I n="arrow"/></button>}
+     {k==='products'&&d.display&&<div className="recommendationFeedback" role="group" aria-label="商品推荐反馈">
+       <span>此次商品推荐是否准确？</span>
+       {[1,-1].map(value=>{
+         const label=value===1?'准确':'不准确'
+         return <button type="button" key={value} disabled={voting||!!busy}
+           aria-pressed={mark===value} aria-label={label} title={mark===value?'撤回反馈':label}
+           onClick={()=>vote(d.display,mark===value?0:value)}><I n="thumb"/></button>
+       })}
+     </div>}</div>
    }
    if(k==='policy')return <div className="box"><strong>{d.demo?'演示制度 · 虚构示例':'本地制度依据'}</strong><small>查询适用日 {d.as_of||'历史记录未标注'}</small>{!d.hits.length&&<p>该日期未找到匹配条款。</p>}{d.hits.map((h:Row,i:number)=><details key={i} open={!i}><summary>{h.source.replace(/\.txt$/, '')} · {h.medium==='网页'?'网页正文':('第 '+(h.pages?.join('、')||h.page)+' 页')}</summary>{typeof h.url==='string'&&h.url.startsWith('https://cwc.ecnu.edu.cn/')&&<p><a href={h.url+(h.medium==='PDF'?'#page='+h.page:'')} target="_blank" rel="noreferrer">华东师范大学财务处 · 查看原文</a></p>}<small className={h.valid_from?'':'warn'}>{h.valid_from?h.valid_from+' 至 '+(h.valid_to||'未注明截止日'):'时效待核实 · 仅供参考'}</small><p>{h.text}</p><small>版本 {h.version}</small></details>)}</div>
    if(k==='displays')return <div className="box">{d.items.map((x:Row)=><button key={x.display} disabled={!last} onClick={()=>send('列表'+x.display+' '+d.request)}>列表 {x.display} · {x.item.title} · {money(x.item.reference_cents)}</button>)}</div>
@@ -378,7 +398,7 @@ function App(){
  <div className="row"><strong>DeepSeek API</strong><button className="link" disabled={diagnostic.stage==='testing'} onClick={checkDeepSeek}>检测连接</button></div>
  {diagnostic.message&&<p role="status" className={diagnostic.stage==='error'?'warn':''}>{diagnostic.message}</p>}
  <small>只检查密钥和模型列表，不发送对话或凭证。</small></div>
- <p>对话使用 DeepSeek，模型可自主选择工具并追问。</p><p>本次打开期间，输入的文字和链接、近期对话、偏好、相关采购及报销记录、商品和制度片段，以及凭证类型、金额与核对结果可能发往 DeepSeek。请勿在消息中粘贴密钥或个人敏感信息。</p><p>附件原件、邮箱授权码和邮件预览在{username?'实验室服务器':'本地'}处理。仅在逐份勾选同意且本地识别缺项或金额与登记不符时，才向外部视觉模型发送未脱敏票面。</p>
+ <p>对话使用 DeepSeek，模型可自主选择工具并追问。</p><p>本次打开期间，输入的文字和链接、近期对话、偏好、相关采购及报销记录、商品和制度片段，以及凭证类型、金额与核对结果可能发往 DeepSeek。请勿在消息中粘贴密钥或个人敏感信息。</p><p>商品推荐反馈可跳过，再点一次可撤回。反馈时，本轮需求、检索参数、商品摘要及答复经脱敏后可发往 DeepSeek 复盘和审核。审核通过的通用采购经验可跨账号复用，个人偏好单独管理。</p><p>附件原件、邮箱授权码和邮件预览在{username?'实验室服务器':'本地'}处理。仅在逐份勾选同意且本地识别缺项或金额与登记不符时，才向外部视觉模型发送未脱敏票面。</p>
  {!home&&<button className="link" onClick={()=>action(async()=>inspect(JSON.stringify(await (await request('context/'+s.id+scope)).json(),null,2)))}>预览当前可用上下文</button>}
  {preview&&<details open><summary>下一轮会按角色、输入与工具结果调整</summary><pre>{preview}</pre></details>}
 </>}

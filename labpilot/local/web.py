@@ -11,7 +11,7 @@ from contextlib import closing, nullcontext
 from datetime import date
 from pathlib import Path
 
-from fastapi import FastAPI, Request, HTTPException, Form, UploadFile
+from fastapi import BackgroundTasks, FastAPI, Request, HTTPException, Form, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, FileResponse, JSONResponse, StreamingResponse
 from starlette.concurrency import run_in_threadpool
@@ -28,9 +28,9 @@ from .resources import Resources
 from .tracing import span, trace_id, mark_failed
 from .runtime import Runtime, DEMO
 from .store import Store, dump
-from .tools import CATALOG, Select, PurchaseFields
+from .tools import default_catalog, CATALOG, Select, PurchaseFields
 from .ledger import records
-from . import sessions, confirmations, vision
+from . import experience, sessions, confirmations, vision
 
 DIST=ROOT/"web"/"local-dist"
 
@@ -77,6 +77,13 @@ class Account(BaseModel):
     secret: SecretStr=Field(max_length=500)
 
 
+class RecommendationFeedback(BaseModel):
+    model_config = {"extra":"forbid", "strict":True}
+    session_id: int = Field(gt=0)
+    display: int = Field(gt=0)
+    vote: int = Field(ge=-1, le=1)
+
+
 class PurchaseUpdate(Select, PurchaseFields):
     rev: int = Field(ge=0)
 
@@ -98,7 +105,11 @@ class Change(BaseModel):
     dates: list[date]=Field(default_factory=list,max_length=6)
 
 
-def build(root,port=8212,resources=None,model_factory=DeepSeek,catalog=CATALOG,policies=DEMO,*,server=None):
+def build(root,port=8212,resources=None,model_factory=DeepSeek,catalog=CATALOG,policies=DEMO,*,server=None,
+          experience_dir=None,reflector_factory=None):
+    bank=(experience_dir or root)/"experience.sqlite3"
+    if reflector_factory is None and model_factory is DeepSeek:
+        reflector_factory=DeepSeek
     app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None)
     current=ContextVar("resources",default=resources or Resources())
     token=app.state.token=secrets.token_urlsafe(32)
@@ -145,7 +156,9 @@ def build(root,port=8212,resources=None,model_factory=DeepSeek,catalog=CATALOG,p
         if task and kw.get("session_id") is None:
             matches=db.db.execute("SELECT count(*) FROM sessions WHERE active_case_id=?",(task,)).fetchone()[0]
             require(matches<=1,"多段对话正在处理这笔事项，请刷新后选择对话",409)
-        return Runtime(db,task,catalog=catalog,policy_dir=policies,resources=current.get(),**kw)
+        rt=Runtime(db,task,catalog=catalog,policy_dir=policies,resources=current.get(),**kw)
+        rt.experience_path=bank
+        return rt
 
     def reserve_case(run,target):
         with lock:
@@ -184,7 +197,7 @@ def build(root,port=8212,resources=None,model_factory=DeepSeek,catalog=CATALOG,p
             confirmation=confirmations.pending(rt),vision=vision.enabled(),rev=rt.rev,session_id=rt.session_id,focus_version=rt.focus_version,
             workbench=sessions.workbench(db.db, rt.policy_dir),
             history=history,cases=sessions.related(db.db,rt.session_id),
-            messages=messages,docs=docs,
+            messages=messages,docs=docs,votes=experience.votes(db.db,messages),
             active_display=(dict(display=state["display"],items=db.products(rt.id,state["display"]))
                             if state.get("display") and not book.get("purchase") else None),
             **book, selected=state.get("selected"),
@@ -309,6 +322,15 @@ def build(root,port=8212,resources=None,model_factory=DeepSeek,catalog=CATALOG,p
         with closing(Store(root)) as db, db.db:
             db.db.execute("DELETE FROM prefs WHERE id=?",(key,))
             return db.preferences()
+
+    @app.post("/api/recommendation-feedback")
+    def feedback(data:RecommendationFeedback, background:BackgroundTasks):
+        with closing(Store(root)) as db, db.db:
+            db.db.execute("BEGIN IMMEDIATE")
+            job=experience.record(db.db,bank,data.session_id,data.display,data.vote)
+        if job:
+            background.add_task(experience.reflect,bank,job,reflector_factory)
+        return dict(vote=data.vote)
 
     @app.post("/api/purchase/{task}")
     def purchase(task:int, data:PurchaseUpdate,session_id:int|None=None,focus_version:int|None=None):
@@ -515,7 +537,7 @@ def main():
     parser.add_argument("--root",type=Path,default=ROOT/"data"/"local")
     parser.add_argument("--allow-dir",type=Path)
     parser.add_argument("--policies",type=Path,default=default_folder(DEMO))
-    parser.add_argument("--catalog",type=Path,default=CATALOG)
+    parser.add_argument("--catalog",type=Path,default=default_catalog())
     parser.add_argument("--port",type=int,default=8212)
     parser.add_argument("--no-browser",action="store_true")
     args=parser.parse_args()

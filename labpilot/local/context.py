@@ -124,7 +124,7 @@ def archive(rt,name,result):
         view["hits"]=[dict(hit,text=hit["text"][:230]) for hit in result["hits"]]
     if len(dump(view))>PAGE+300:
         view=dict(ref=ref,excerpt=raw[:PAGE],next_offset=PAGE)
-    view["notice"]="精简结果，完整内容可用 recall 按 ref 分页读取"
+    view["notice"]=result.get("notice","")+"精简结果，完整内容可用 recall 按 ref 分页读取"
     return view
 
 
