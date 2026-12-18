@@ -314,15 +314,25 @@ def workbench(db, policy_dir=None):
                 (("订单","order_records"),("支付","payment_records"),("发票","invoices"))}
         missing=json.loads(row["missing_documents"] or "[]")
         status=row["status"]
+        stale=bool(version and row["policy_version"] and version(dict(row))!=row["policy_version"])
         if row["reimbursed_at"]:
             detail="已确认到账"+(" · "+"、".join(missing) if missing else "")
-        elif version and row["policy_version"] and version(dict(row))!=row["policy_version"]:
+        elif stale:
             status,detail="待核验","核验快照已过期，请重新核验"
         else:
             issues=missing or json.loads(row["issues"] or "[]")
             detail="、".join(issues) or ("材料已齐，等待到账" if status=="材料齐全" else
                   "待补充"+"、".join(k for k,v in counts.items() if not v) if status=="待补充" else "请重新核验")
+        # A receipt can be settled offline even if its documents were never verified.
+        needed=[]
+        if status=="待补充" and not row["reimbursed_at"]:
+            needed=[m.removeprefix("缺少").removeprefix("请补充").removeprefix("请提供").removeprefix("请补录").removesuffix("凭证")
+                    for m in missing]
+            if not needed and row["category"]=="设备耗材":
+                needed=[k for k,v in counts.items() if not v]
         board["completed" if row["reimbursed_at"] else "active"].append(dict(
+            id=row["id"],category=row["category"],purchased=row["purchase"] is not None,
+            verified=not stale and row["verified_cents"] is not None,missing=needed,stale=stale,
             title=row["title"][:70],status=status,detail=detail[:120],counts=counts,
             amount=row["verified_cents"] or row["reported_amount"],updated=row["updated_at"]))
     return board

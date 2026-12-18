@@ -99,6 +99,10 @@ def test_board_flags_stale_policy_snapshot(db, tmp_path):
     policy.write_text("演示规则一")
     rt = Runtime(db,0,model=scripted(call("verify"),"已核验"),policy_dir=folder)
     rt.turn("核对凭证",rawfiles=invoice("ORD-DEMO"))
-    assert workbench(db.db,folder)["active"][0]["status"] == "待补充"
+    task = workbench(db.db,folder)["active"][0]
+    assert task["status"] == "待补充" and not task["purchased"]
+    assert set(task["missing"]) == {"支付","订单"}
     policy.write_text("演示规则二")
-    assert "已过期" in workbench(db.db,folder)["active"][0]["detail"]
+    stale = workbench(db.db,folder)["active"][0]
+    assert "已过期" in stale["detail"] and stale["stale"]
+    assert not stale["missing"] and not stale["verified"]

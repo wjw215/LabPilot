@@ -1,14 +1,28 @@
 # LabPilot
 
-面向高校实验室成员的个人采购与报销助手。用一段对话选商品、查制度、找回旧单、核对凭证。主页只展示任务进展，操作在聊天中完成。
+面向高校实验室的采购与报销助手。在对话里查制度、比商品、核对凭证、导出报销材料，在工作台查看每笔经费的进度。
 
-## 实验室多人使用
+[快速开始](#快速开始) · [试一次报销](#试一次报销) · [多人部署](docs/Server.md) · [评测报告](docs/evaluation/LabPilot-Eval-v2.md)
 
-[服务器部署与账号管理](docs/Server.md)使用独立入口 `python -m labpilot.server`。每个账号独立保存会话、订单、凭证和导出包，默认全站8个并发任务、每人2个，可开启Redis租约。下方单机入口仅供个人使用，请勿将它直接对外开放。
+![LabPilot 新对话，可查制度、选商品、核对材料或找发票](docs/screenshots/welcome.png)
+
+## 运行截图
+
+以下截图来自个人版，使用合成商品、虚构制度和示例凭证。点击图片可查看原图。
+
+| 制度查询 | 商品比选 |
+| :--- | :--- |
+| 两台显示器合计 3,200 元，按示例制度需要几家报价？展开引用可核对原文、页码和适用日期。 | 比较两款耳机的续航和参考价。选中意向商品后，实际购买并确认登记才会建档。 |
+| [![显示器采购的比价要求及引用条款](docs/screenshots/policy.png)](docs/screenshots/policy.png) | [![两款蓝牙耳机的参数对比及意向商品](docs/screenshots/comparison.png)](docs/screenshots/comparison.png) |
+| **凭证核验与导出** | **工作台** |
+| 订单、支付和发票均为 159 元。核对订单号和实付金额后，可下载材料包。 | 沿进度条查看已购、材料、核验和到账四个阶段。需要补件时，回到原对话上传即可。 |
+| [![无线鼠标的三份凭证、核验金额和材料包下载入口](docs/screenshots/receipts.png)](docs/screenshots/receipts.png) | [![工作台按进行中和已完成分组展示报销进度](docs/screenshots/workbench.png)](docs/screenshots/workbench.png) |
 
 ## 快速开始
 
-推荐 Python 3.11、Node.js 20 或更新版本。在项目根目录执行以下命令。
+推荐 Python 3.11、Node.js 20 或更新版本。先在本机配置环境变量 `DEEPSEEK_API_KEY`，对话会调用 DeepSeek。也支持读取 `~/.zshrc` 或 `~/.bashrc` 中的字面量赋值。请勿将密钥写入仓库。
+
+在项目根目录执行以下命令。[requirements.txt](requirements.txt) 包含个人版、检索、多人版和测试所需的 Python 依赖。
 
 ```sh
 python3.11 -m venv .venv
@@ -18,9 +32,25 @@ npm --prefix web run build
 ./app.command
 ```
 
-网页默认打开 [本机 8212 端口](http://127.0.0.1:8212/)。命令行入口为 `./local.command`。对话使用 DeepSeek，请在本机配置环境变量 `DEEPSEEK_API_KEY`。也支持从用户的 `.zshrc` 或 `.bashrc` 读取该变量的字面量赋值。不要将密钥写入仓库。
+网页默认打开 [http://127.0.0.1:8212/](http://127.0.0.1:8212/)。首次体验可用 `./app.command --root "$(mktemp -d)"` 启动独立工作区，避免把示例写入个人台账。
 
-默认随项目提供合成商品和虚构示例制度。安装校方资料快照后，程序优先使用本机资料。商品检索使用 Globex 的 CatalogSearchUseCase。安装 `requirements-search.txt` 并设置 `LAB_MODEL_CACHE` 后启用本地向量模型、Qdrant 和精排。按 Globex 默认配置，混合召回需设置 `HYBRID_RECALL_ENABLED=1`。详见[使用指南](docs/Local.md)。
+### 启动入口
+
+安装完成后，在 macOS 上可双击对应脚本，也可在终端运行。
+
+| 命令 | 用途 |
+| --- | --- |
+| [`./app.command`](app.command) | 启动个人版网页，默认使用 `data/local`。 |
+| [`./local.command`](local.command) | 在[终端](docs/Local-CLI.md)中对话，默认与网页共用同一份本地数据。 |
+| [`./eval.command`](eval.command) | 默认评测商品检索、制度查询和报销核验。加 `--ablation` 运行[检索消融实验](evals/README.md)。 |
+
+### 本地检索
+
+项目自带合成商品和虚构示例制度。安装校方资料快照后，程序优先使用本机资料。商品检索使用 Globex 的 `CatalogSearchUseCase`。启用本地模型时请设置 `LAB_MODEL_CACHE`，启用混合召回还需设置 `HYBRID_RECALL_ENABLED=1`。详见[使用指南](docs/Local.md)。
+
+### 实验室多人使用
+
+请按[服务器部署与账号管理](docs/Server.md)配置账号，使用 `python -m labpilot.server` 入口。每个账号独立保存会话、订单、凭证和导出包，默认全站 8 个并发任务、每人 2 个，可开启 Redis 租约。个人版仅供本机使用，请勿直接对外开放。
 
 ## 试一次报销
 
@@ -30,24 +60,20 @@ npm --prefix web run build
 
 单机版只在本机整理材料，不办理真实下单、付款、财务提交或银行查询。邮箱仅通过授权的 IMAP 文件夹预览，确认后才导入选中的附件。默认在本地解析附件。可选的外部视觉补识需要逐份勾选同意，届时会发送未脱敏票面。对话和必要的业务摘要会发送到 DeepSeek，启用 Langfuse 时另行发送追踪元数据。请妥善保管未加密的本地数据与下载文件。
 
-## 双Agent与独立对话
+## 双 Agent 与独立对话
 
 首页只读展示本人已建档事项的进度。通过侧栏新建或打开对话，询价、比价、选择商品均不建档。首次打开旧数据库会先创建 SQLite 备份。详见[迁移、邮箱和视觉识别设置](docs/Local.md)。
 
 会话沿用当前助手。两个 Agent 共享制度和事项查询，按角色隔离写入权限、近期对话、摘要与工具缓存。跨角色办理时通过 Handoff 交接已完成步骤、剩余目标及适用的事项编号，按需读取已确认的业务事实。独立的只读查询可以并行，一段对话串行办理一笔业务。需要同时写两笔时，打开两个不同的对话。
 
-## 独立的Supervisor-Workers示例
-
-运行 `.venv/bin/python examples/supervisor_workers.py` 查看另一种调度思路。首次由主助手分派，单项追问直接交给活跃的 Worker。复合任务交回主助手，并发调用不同事项的 Worker，在原对话汇总，再清除活跃角色。示例使用预设意图与模拟工具，只在内存中运行，应用启动时不会加载。
-
 ## 代码与验证
 
 - [Agent 运行时](labpilot/local/orchestration.py) 使用独立的采购与报销 Agent，按事项沿用当前 Agent，业务变化时通过 handoff 移交。独立查询可并行，写操作按角色授权。
 - [业务状态](labpilot/local/store.py) 通过 SQLite 保存 Case、凭证引用、会话和核验进度。[材料包](labpilot/local/package.py) 在明确要求导出时核验来源与金额。
-- [个人版前端](web/src/Local.tsx) 使用 React 和 TypeScript。[评测](evals/README.md) 结合规则断言和模型评分，详见[历史评测报告](docs/evaluation/LabPilot-Eval-v2.md)。
+- [网页前端](web/src/Local.tsx) 使用 React 和 TypeScript。[界面设计](docs/Frontend.md) 介绍工作台的进度节点与状态含义。
+- [评测](evals/README.md) 结合规则断言和模型评分，详见[历史评测报告](docs/evaluation/LabPilot-Eval-v2.md)。
 
 ```sh
-.venv/bin/python -m pip install -r requirements-test.txt
 .venv/bin/python -m pytest -q
 # 在一个终端启动临时工作区，使用模拟回复
 .venv/bin/python -m tests.local_ui_server

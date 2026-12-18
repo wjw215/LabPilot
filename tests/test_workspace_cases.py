@@ -61,10 +61,12 @@ def test_confirmation_race_stale_expired_replay_and_delete(tmp_path):
         replay=c.post("/api/confirm",json=decision(new,"ab"[ok])).json()
         assert replay["decision"]==responses[ok].json()["decision"]
         assert replay["rev"]==rt.rev+1 and not replay["confirmation"]
+        assert replay["workbench"]["active"][0]["purchased"]
         card=c.post("/api/reimbursement/1",json=dict(rev=replay["rev"],received=True)).json()
         assert c.post("/api/confirm",json=decision(card,"ab"[ok])).status_code==409
         done=approve(c,card)
         assert done["workbench"]["completed"][0]["amount"]==35800
+        assert not done["workbench"]["completed"][0]["verified"]
         assert not done["workbench"]["active"]
         h=done["history"][0]
         assert c.delete("/api/sessions/1",params={"revision":h["revision"]}).status_code==200

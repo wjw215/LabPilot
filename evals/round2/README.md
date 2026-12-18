@@ -19,7 +19,7 @@ python -m pytest -q tests/test_round2.py
 
 ## 使用相同用例重新推理
 
-完整项目使用 requirements.txt、requirements-search.txt 和 requirements-test.txt 对应环境。请指定本地 BGE 和交叉编码器缓存 LAB_MODEL_CACHE。分块对照另需 data/ecnu/minilm 目录内的 tokenizer.json 和 model_quantized.onnx。若同级有 globex/data/catalog-v3.jsonl，项目优先读取它，须与 examples/catalog-v3.jsonl 的 SHA-256 一致。
+完整项目的 Python 依赖统一在 requirements.txt 中。请指定本地 BGE 和交叉编码器缓存 LAB_MODEL_CACHE。分块对照另需 data/ecnu/minilm 目录内的 tokenizer.json 和 model_quantized.onnx。若同级有 globex/data/catalog-v3.jsonl，项目优先读取它，须与 examples/catalog-v3.jsonl 的 SHA-256 一致。
 
 以下命令将新结果写到独立目录。policy、live 和 checks 会调用 DeepSeek 并产生费用，使用环境变量 DEEPSEEK_API_KEY 或已有 Shell 配置。业务代码、模型版本或运行时间变化均可能影响结果。请在本地运行，勿把密钥写入仓库。
 

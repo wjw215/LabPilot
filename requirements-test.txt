@@ -1,4 +1,0 @@
--r requirements.txt
-pytest>=8
-
-fakeredis[lua]>=2.26,<3

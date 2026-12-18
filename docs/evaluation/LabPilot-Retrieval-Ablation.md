@@ -58,4 +58,4 @@
 - 使用 Globex 的 67 条查询与 LabPilot 的 16 条预算用例。5 条涉及未支持的配送或材质限制，1 条无可购人民币标注，均在计算前排除。其余 77 条全部跑完。原库 7,105 个 SKU，人民币有库存 1,234 个 SKU，覆盖 310 个型号。
 - 每条查询共享同一份报价，筛选在售、人民币和给定预算，同款同变体留最低报价。BM25 和 BGE-small-zh-v1.5 余弦相似度各最多取 32 个 SKU。RRF 等权、常数 60，按 SKU 合并。bge-reranker-base INT8 对完整并集打分。四组均按型号保留第一次出现的位置，截取前六，不使用展示层字面匹配和分数阈值。
 - Recall 按每条查询的标注覆盖率宏平均。MRR 取首个相关型号倒数排名的均值，未命中记 0。nDCG 沿用 Globex 的标注顺序线性增益。耗时为本机 arm64 CPU 预热后单次测量，按正例统计逐阶段串行累计值，不含建库、公共筛选、模型对话或页面渲染。线上两路可并行，实际延迟需另测。
-- 在项目根目录安装 requirements-search.txt 所列依赖，设置 LAB_MODEL_CACHE 指向本地 BGE 模型缓存，执行 `./eval.command --ablation --output /tmp/labpilot-four-way.json`。模型权重未打包。原始评分、每个 SKU 的排名和数据指纹见 `evals/runs/four-way/results.json`。逐条型号名和跳过原因见 `LabPilot-Retrieval-Cases.csv`。
+- 在项目根目录安装 requirements.txt 所列依赖，设置 LAB_MODEL_CACHE 指向本地 BGE 模型缓存，执行 `./eval.command --ablation --output /tmp/labpilot-four-way.json`。模型权重未打包。原始评分、每个 SKU 的排名和数据指纹见 `evals/runs/four-way/results.json`。逐条型号名和跳过原因见 `LabPilot-Retrieval-Cases.csv`。

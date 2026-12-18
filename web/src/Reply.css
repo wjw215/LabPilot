@@ -3,7 +3,7 @@
 .markdown:empty{display:none}
 .markdown>:first-child{margin-top:0}
 .markdown>:last-child{margin-bottom:0}
-.markdown :is(h1,h2,h3,h4,h5,h6){letter-spacing:0;line-height:1.5;color:#153f34;margin:1.25em 0 .48em;font-weight:650}
+.markdown :is(h1,h2,h3,h4,h5,h6){letter-spacing:0;line-height:1.5;color:#192342;margin:1.25em 0 .48em;font-weight:650}
 .markdown h1{font-size:1.38em}
 .markdown h2{font-size:1.22em}
 .markdown :is(h3,h4,h5,h6){font-size:1.08em}
@@ -12,22 +12,22 @@
 .answer .markdown p:last-child{margin-bottom:0}
 .markdown :is(ol,ul){padding-left:1.55em;margin:.55em 0}
 .markdown li{padding-left:.18em;margin:.22em 0}
-.markdown li::marker{color:#35705d;font-weight:600}
+.markdown li::marker{color:#555ce5;font-weight:600}
 .markdown li :is(ol,ul){margin:.15em 0}
 .markdown .task-list-item{list-style:none}
-.markdown .task-list-item input{margin:0 .5em 0 -1.65em;accent-color:var(--green)}
-.markdown blockquote{border-left:3px solid #7ca693;padding:.2em 1em;margin:.9em 0;color:#4b665d}
-.markdown a{color:#12634e;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#87b0a0}
+.markdown .task-list-item input{margin:0 .5em 0 -1.65em;accent-color:var(--accent)}
+.markdown blockquote{border-left:3px solid #9996fc;padding:.2em 1em;margin:.9em 0;color:#555c80}
+.markdown a{color:#383bc2;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b2afff}
 .markdown a:hover{text-decoration-color:currentColor}
 .markdown hr{border:0;border-top:1px solid var(--line);margin:1.25em 0}
-.markdown code{font: .9em/1.6 ui-monospace,Menlo,Consolas,monospace;background:#e9eee6;color:#235245;padding:.14em .36em;border-radius:4px}
+.markdown code{font: .9em/1.6 ui-monospace,Menlo,Consolas,monospace;background:#e9edff;color:#424cac;padding:.14em .36em;border-radius:4px}
 .markdown pre,.markdown .tableScroll{overflow-x:auto;max-width:100%;margin:1em 0;border-radius:12px;overscroll-behavior-inline:contain}
-.markdown pre{background:#203932;color:#e4f2e7;padding:15px 18px;line-height:1.55;tab-size:4}
+.markdown pre{background:#1e2646;color:#eeedff;padding:15px 18px;line-height:1.55;tab-size:4}
 .markdown pre code{color:inherit;white-space:pre;padding:0;background:none}
-.markdown .tableScroll{background:#fffefa;border:1px solid var(--line)}
+.markdown .tableScroll{background:#ffffff;border:1px solid var(--line)}
 .markdown table{width:100%;border-spacing:0;line-height:1.65;font-size:.94em;font-variant-numeric:tabular-nums}
 .markdown :is(th,td){min-width:6.3em;padding:10px 14px;text-align:left;vertical-align:top}
-.markdown th{background:#eef3eb;font-weight:600;color:var(--green)}
-.markdown td{border-top:1px solid #e6ebe3}
+.markdown th{background:#f1f3ff;font-weight:600;color:var(--accent)}
+.markdown td{border-top:1px solid #e5e9f7}
 .markdown [align=right]{text-align:right}
 .markdown [align=center]{text-align:center}

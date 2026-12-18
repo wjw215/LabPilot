@@ -16,7 +16,7 @@
 
 只有显式选择 agent 才调用 DeepSeek，使用个人版已有密钥加载方式。合成对话、工具参数与返回结果会进入模型上下文，按服务商实际用量计费。可选 --judge 通过独立 DeepSeek 请求评估回答。详见[追踪与评分说明](../docs/Tracing.md)。只想重测跨事项切换可用 `./eval.command --suite agent --only agent-switch`。上述 CLI 也可用 `python -m evals.run` 代替启动脚本。
 
-- 默认依赖见 requirements.txt。混合检索还需 requirements-search.txt 和本地缓存 LAB_MODEL_CACHE。自动发现目录为同级 globex/.cache/retrieval-models。
+- 默认依赖见 requirements.txt。混合检索还需本地缓存 LAB_MODEL_CACHE。自动发现目录为同级 globex/.cache/retrieval-models。
 - 应优先在新进程分别跑两种检索策略，避免缓存干扰。可用 --out 指定尚不存在的目录。
 - 默认报告保存在 evals/runs/时间戳，report.md 用于查看，results.json 保存完整分组、指纹、用例和部分执行轨迹，badcases.jsonl 仅收录错误或未通过用例。不保存原始邮件、密钥和模型思维链。
 - 基线示例先运行 `./eval.command --suite policy --out evals/runs/base`，再运行 `./eval.command --suite policy --hybrid --baseline evals/runs/base/results.json --max-drop 0.02`。数据指纹或选集不同会拒绝比较。默认比较各分组的排名指标和通过率，下降超过 0.02 触发阻断，阈值可改。
@@ -33,7 +33,7 @@
 
 ## 同版本四组商品排序对照
 
-运行 `./eval.command --ablation`，也可指定 `--cache 路径` 和 `--output 结果.json`。默认覆盖 evals/runs/four-way/results.json。需要 requirements-search.txt 与本地 BGE 双模型，任一模型异常直接报错。无需云端 API。
+运行 `./eval.command --ablation`，也可指定 `--cache 路径` 和 `--output 结果.json`。默认覆盖 evals/runs/four-way/results.json。需要 requirements.txt 与本地 BGE 双模型，任一模型异常直接报错。无需云端 API。
 
 同一条原始查询依次计算 BM25、Embedding、两路等权 RRF、在该并集上精排。每路最多取 32 个 SKU，四组都按同一批可购报价筛选，按型号去重后评前 6 条。跳过不兼容样本，空标注单独统计。取消展示层的字面匹配和分数截断，以隔离排序贡献。与应用最终展示回归分开阅读。
 
@@ -69,7 +69,7 @@ evals/metrics.py 直接迁自 Globex 的 scripts/eval/metrics.py。每条查询�
 
 ### 旧版运行方式
 
-在 LabPilot 根目录安装 requirements.txt 后执行以下命令。第二行另需 requirements-search.txt 和 README 所述本地模型缓存。每条命令使用独立进程。
+在 LabPilot 根目录安装 requirements.txt 后执行以下命令。第二行另需 README 所述本地模型缓存。每条命令使用独立进程。
 
 ```sh
 python -m evals.benchmark

@@ -1,6 +1,9 @@
 import React,{useEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import './Local.css'
+import {Home, type Board} from './Workbench'
+import {Flight} from './Flight'
+import logo from './labpilot.svg?no-inline'
 import {Reply} from './Reply'
 
 const icons:Record<string,string>={
@@ -15,19 +18,7 @@ const icons:Record<string,string>={
  x:'M6 6l12 12M6 18 18 6',folder:'M2 6h7l2 2h11l-2 12H3z',arrow:'M4 12h15m-6-6 6 6-6 6',
  stop:'M6 6h12v12H6z',down:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3'}
 function I({n}:{n:string}){return <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill={n==='stop'?'currentColor':'none'} stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round"><path d={icons[n]}/></svg>}
-function Logo(){return <svg className="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#18584d"/><path d="M5 16 30 7 19 30l-3-10 8-8-11 7z" fill="#e3fac4"/><path d="m13 19 1 7 2-6" fill="#86c2a4"/></svg>}
-function Illustration(){return <svg className="art" viewBox="0 0 260 122" aria-hidden="true">
- <ellipse cx="128" cy="111" rx="75" ry="5" fill="#e8e9df"/>
- <g fill="none" stroke="#658f7b" strokeWidth="1.4" strokeDasharray="3 4"><path d="M13 83C-2 39 71 32 67 63S0 66 86 44M192 93c53 6 72-41 41-56"/></g>
- <circle cx="180" cy="55" r="40" fill="#fce6ae"/>
- <g stroke="#24594e" strokeWidth="1.7" strokeLinejoin="round">
- <path fill="#fffefa" d="M117 31l69 10-10 68-9-5-7 3-9-5-8 3-8-5-8 3-8-5-11 3z"/>
- <path d="m130 51 40 6m-42 4 23 4m-25 8 40 6m-42 3 32 5" fill="none"/>
- <path fill="#9cc8ad" d="M50 58 154 13l-36 92-26-32z"/>
- <path fill="#f1facc" d="m50 58 104-45-62 60z"/>
- <path fill="#397969" d="m92 73-3 24 65-84z"/><path fill="#d7e9bd" d="m89 97 18-6-8-10z"/>
- <path fill="#fff8d8" d="m198 76 4 10 9 3-9 3-4 10-3-10-10-3 10-3zM72 13l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
- </g><circle cx="41" cy="34" r="3" fill="#e3955a"/><circle cx="213" cy="25" r="3" fill="#438879"/></svg>}
+function Logo(){return <img className="logo" src={logo} alt=""/>}
 
 type Row=Record<string,any>
 type Snapshot={vision:boolean,confirmation?:Row,package_ready?:boolean,trace_id?:string,workbench?:Board,active_display:Row|null,session_id:number,case_id:number|null,focus_version:number,cases:Row[],purchase:Row|null,reimbursement:Row|null,selected:Row|null,id:number,rev:number,messages:Row[],docs:Row[],history:Row[],preferences:Row[],confirmed:number[],report:Row|null,domains:string[],categories:string[],kinds:string[],account:string,category:string,agent:string,pending:string,demo:boolean,trace:Row[]}
@@ -83,35 +74,6 @@ function Report({data}:{data:Row}){
  return <div className="box"><div className="row"><strong>{data.category} · {data.issues.length?'待补充或核对':'材料核算完成'}</strong><b>{money(data.paid_cents)}</b></div>
  <div className="totals">{Object.entries(data.totals).map(([k,v])=><span key={k}>{k} {money(v as number)}</span>)}</div>
  {data.issues.map((t:string)=><p className="warn" key={t}>{t}</p>)}{data.notes?.map((t:string)=><small key={t}>{t}</small>)}<small>{data.match} · 报销资格仍需按实际制度核实</small></div>
-}
-type TaskNote={counts:Record<string,number>,updated:string,amount:number|null,title:string,status:string,detail:string}
-type Board={active:TaskNote[],completed:TaskNote[]}
-function Workbench({board}:{board?:Board}){
- if(!board||!board.active.length&&!board.completed.length)return <section className="workbench"><p>暂无报销事项</p></section>
- const groups=[['进行中',board.active],['已完成',board.completed]] as const
- return <section className="workbench" aria-label="任务工作台">
-  {groups.map(([label,tasks],index)=><section key={label} className={'taskGroup '+(index?'finished':'ongoing')}>
-    <h2>{label}<span>{tasks.length}</span></h2>
-    {!tasks.length?<p>{index?'还没有已完成的报销':'目前没有待处理的任务'}</p>:
-     <ul>{tasks.map((task,i)=><li key={i}>
-       <div className="taskIcon"><I n={index?'check':/选购中|待调整|已购买/.test(task.status)?'bag':'receipt'}/></div>
-       <div><strong>{task.title} · {money(task.amount)}</strong><small>{task.detail}</small>
-       <small>{Object.entries(task.counts).map(([k,v])=>k+' '+v).join(' · ')}　更新于 {new Date(task.updated.replace(' ','T')+'Z').toLocaleString('zh-CN')}</small></div>
-       <span>{task.status}</span>
-     </li>)}</ul>}
-  </section>)}
- </section>
-}
-function Home({board}:{board?:Board}){
- const date=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'})
- return <div className="scroll homePage"><div className="homeInner">
-   <div className="homeIntro">
-     <div><small>{date}</small><h1>工作台</h1>
-     </div>
-     <Illustration/>
-   </div>
-   <Workbench board={board}/>
- </div></div>
 }
 const prompts=[
  ['book','查制度','学校对鼠标报销有什么规定？'],['bag','选商品','帮我推荐几款无线鼠标'],['receipt','核对材料','帮我核对这次的报销凭证'],['mail','找发票','帮我查邮箱里最近的发票']]
@@ -315,7 +277,7 @@ function App(){
  return <div className={'app '+(nav?'expanded':'')}>
  {nav&&<><div className="shade" onClick={()=>toggle(false)}/><aside>
  <div className="brand"><Logo/>LabPilot<button aria-label="收起侧栏" onClick={()=>toggle(false)}><I n="menu"/></button></div>
- <button className="homeLink" aria-current={home?'page':undefined} onClick={()=>navigate(true)}><I n="home"/>主页</button>
+ <button className="homeLink" aria-label="主页" aria-current={home?'page':undefined} onClick={()=>navigate(true)}><I n="home"/>工作台</button>
  <button className="new" disabled={!!busy} onClick={()=>switchTo(0)}><I n="plus"/>新对话</button>
  <label className="search"><I n="search"/><input placeholder="搜索历史对话" value={filter} onChange={e=>search(e.target.value)}/></label>
  <small className="caption">历史对话</small><nav aria-label="历史对话" onScroll={()=>openMenu(undefined)}>
@@ -342,11 +304,10 @@ function App(){
  <header>{!nav&&<button aria-label="打开侧栏" onClick={()=>toggle(true)}><I n="menu"/></button>}{!nav&&!home&&<button aria-label="回到主页" onClick={()=>navigate(true)}><I n="home"/></button>}
  <strong>{home?(!nav?'LabPilot':''):empty?'新对话':title}</strong>
  <div className="spacer"/>{!home&&s.agent&&<button onClick={()=>show('运行记录')}>{s.agent}助手</button>}
- <button className="mode" onClick={()=>{inspect('');show('模型与隐私')}}><i data-state={diagnostic.stage}/>DeepSeek · 隐私</button></header>
+ <button className="mode" onClick={()=>{inspect('');show('模型与隐私')}}><I n="lock"/><i data-state={diagnostic.stage}/>DeepSeek · 隐私</button></header>
  {home?<>{!drawer&&notice}<Home board={s.workbench}/></>:
- <div className="chatColumn"><section className="scroll"><div className={'thread '+(empty?'center':'')} key={s.session_id}>
- {empty&&<div className="welcome"><Illustration/><h1>今天想处理哪笔经费？</h1><p>从查规定、选商品，到整理报销材料，都可以直接说。</p>
- <div className="prompts">{prompts.map(([icon,label,text])=><button key={label} onClick={()=>suggest(text)}><I n={icon}/><span><b>{label}</b><small>{text}</small></span></button>)}</div></div>}
+ <div className={'chatColumn'+(empty?' startChat':'')}><section className="scroll"><div className={'thread '+(empty?'center':'')} key={s.session_id}>
+ {empty&&<div className="welcome"><Flight/><h1>今天想处理哪笔经费？</h1></div>}
  {s.messages.map((m,i)=><article key={i}>
  <div className="user">{m.text}</div><div className="answer"><Logo/><div><Reply text={m.reply.replace(/Globex/gi,'本地商品库')}/>{m.cards.map(([k,d]:[string,Row],j:number)=><React.Fragment key={j}>{card(k,d,m.case_id===s.id&&i===s.messages.length-1&&!busy)}</React.Fragment>)}</div></div></article>)}
  {!busy&&resumeProducts&&s.active_display&&<div className="materials"><strong>继续选购 · {current?.title}</strong>{card('products',s.active_display,true)}</div>}
@@ -383,8 +344,11 @@ function App(){
  {s.vision&&files.map((f,i)=>/\.(png|jpe?g|pdf)$/i.test(f.name)&&<label className="visionChoice" key={i}><input type="checkbox" disabled={!!busy} checked={visionFiles.includes(f)} onChange={e=>authorize(e.target.checked?[...visionFiles,f]:visionFiles.filter(x=>x!==f))}/>本地识别缺项或金额与登记不符时，同意将 {f.name} 完整票面发送给外部视觉模型</label>)}
  <textarea aria-label="消息" ref={area} rows={2} maxLength={2000} disabled={!!busy} value={q} placeholder="说说你的需求，粘贴商品链接或拖入凭证…" onPaste={e=>{if(e.clipboardData.files.length){e.preventDefault();add(Array.from(e.clipboardData.files))}}} onChange={e=>write(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing&&e.keyCode!==229){e.preventDefault();void send()}}}/>
  <div className="bar"><input type="file" multiple hidden ref={input} accept={formats} onChange={e=>{add(Array.from(e.target.files||[]));e.target.value=''}}/>
- <button disabled={!!busy} aria-label="添加附件" title="添加附件" onClick={()=>input.current?.click()}><I n="clip"/></button>
+ <button disabled={!!busy} aria-label="添加附件" title="添加附件" onClick={()=>input.current?.click()}><I n="clip"/>添加附件</button>
  <div className="spacer"/>{busy?<button className="send" aria-label="停止" onClick={()=>action(async()=>{await request('stop/'+busy,{});tick('正在停止')})}><I n="stop"/></button>:<button className="send" aria-label="发送" disabled={(!files.length&&!q.trim())} onClick={()=>send()}><I n="send"/></button>}</div></div>
+ {empty&&<div className="prompts">{prompts.map(([icon,label,text])=>
+   <button key={label} title={text} onClick={()=>suggest(text)}><I n={icon}/>{label}</button>
+ )}</div>}
  <small className="hint"><I n="lock"/>对话与必要摘要发往 DeepSeek · {s.demo?'制度为虚构示例':'本地制度'} · 仅整理，不提交</small></footer></div>}
  </main>
  {drawer&&<div className="veil" onMouseDown={e=>{if(e.target===e.currentTarget)show('')}}><div className="panel" role="dialog" aria-modal="true" aria-label={drawer}>

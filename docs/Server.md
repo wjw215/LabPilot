@@ -8,7 +8,7 @@
 
 ```sh
 python3.11 -m venv .venv
-.venv/bin/python -m pip install -r requirements-server.txt
+.venv/bin/python -m pip install -r requirements.txt
 npm --prefix web ci
 npm --prefix web run build
 
@@ -88,7 +88,7 @@ Redis模式用带随机持有者标识的 `SET NX PX` 申请名额和事项锁�
 ## 验证
 
 ```sh
-.venv/bin/python -m pip install -r requirements-test.txt
+.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pytest -q tests/test_server.py tests/test_server_leases.py
 LAB_TEST_REDIS_BIN="$(command -v redis-server)" .venv/bin/python -m pytest -q tests/test_server_leases.py
 ```
