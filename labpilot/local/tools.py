@@ -40,6 +40,9 @@ class Policy(Query):
 
 
 class Products(Query):
+    query: str = Field(min_length=1, max_length=256, description="保留用户完整商品需求原句，多轮追问补全必要上下文，保留否定、单位、范围和型号。")
+    bm25_query: str | None = Field(default=None, min_length=1, max_length=256,
+        description="由采购助手改写的关键词，空格分隔，包含品类、品牌、型号、参数和关键用途，不含预算或客套话。")
     max_yuan: int | float | None = Field(default=None, gt=0, le=10000000, allow_inf_nan=False)
     category: str | None = Field(default=None, max_length=40, description="仅在明确知道目录类目名时提供，否则省略")
     ship_to: str | None = Field(default=None, description="收货目的地二位码")
@@ -49,7 +52,7 @@ class Products(Query):
 
     def search_args(self):
         return (self.query, self.max_yuan, self.category, self.ship_to,
-                self.excluded_material_tags, self.required_material_tags, self.top_k)
+                self.excluded_material_tags, self.required_material_tags, self.top_k, self.bm25_query)
 
 
 class Verify(Args):
@@ -134,7 +137,7 @@ TOOLS = {
     "files": (Query, "在用户明确授权的目录内找文件，返回可供本人确认的候选数量。"),
     "package": (ExportRequest, "仅在本轮用户明确要求导出时调用。核验本单，合格后在本机生成可下载的 ZIP，不对外提交。单纯查缺件或询问能否导出用 verify。"),
     "policy": (Policy, "检索制度，输入品类和政策关键词。标注原文及示例性质。"),
-    "products": (Products, "查商品。query 保留品类、型号、规格和用途，预算上限填 max_yuan。按需填写类目、目的地及材质限制。参考价为人民币，按商品卡核实实际规格。"),
+    "products": (Products, "查商品。同一次调用同时生成 query 原句和 bm25_query 检索关键词。明确的预算上限填 max_yuan。按需填写类目、目的地及材质限制。参考价为人民币，按商品卡核实实际规格。"),
     "inspect": (Args, "读取当前事项的已选商品、展示列表与本地凭证摘要。"),
     "verify": (Verify, "仅报销。根据当前费用类型核对金额和缺件，返回确定性计算。"),
     "handoff": (Handoff, "仅目标切换时移交另一领域。查询制度无需移交。"),

@@ -1,10 +1,9 @@
 """SKU candidate sources for the common Globex hybrid ranking pipeline."""
 from contextlib import closing
-from functools import lru_cache
+from collections import Counter
 import logging
 import os
 from pathlib import Path
-import re
 import sqlite3
 
 from ..globex.bm25 import terms
@@ -68,55 +67,66 @@ async def _vector(path, cache, query, count, depth, diagnostics):
         return None
 
 
+class _ShopSimSku(Product):
+    """Only the reranker consumes this text. Recall uses separate SKU indexes."""
+
+    def searchable_text(self) -> str:
+        return f"规格：{self.description} 类目：{self.category} 标题：{self.title}"
+
+
 def _product(row):
-    return Product(product_id=row['sku'],canonical_product_id=row['pid'],title=row['title'],
+    return _ShopSimSku(product_id=row['sku'],canonical_product_id=row['pid'],title=row['title'],
                    category=row['category'].split('›')[-1],description=row['spec'],
                    brand='',origin_country='',source_platform='Taobao',data_provenance=shopsim.SOURCE,
                    skus=[Sku(row['sku'],row['spec'],Money.of(row['cents'],'CNY'),1)])
 
 
-async def search(path, spec):
+VECTOR_SKUS_PER_PRODUCT = 3
+
+
+def _diverse_vector_hits(hits, spec):
+    # Keep rejected rows for the shared budget diagnostics, without using a slot.
+    counts = Counter()
+    for score, product in hits:
+        if spec.price_max_major is not None and product.skus[0].price.to_major_units() > spec.price_max_major:
+            yield score, product
+            continue
+        pid = product.canonical_product_id
+        if counts[pid] < VECTOR_SKUS_PER_PRODUCT:
+            counts[pid] += 1
+            yield score, product
+
+
+async def search(path, spec, *, lexical_hints=(), bm25_query=None):
     from .products import LocalReranker
     stamp = sku_index.fingerprint(path)
     query = spec.normalized_query
-    words = set(terms(query))
+    raw_words = set(terms(query))
+    sparse_text = bm25_query or query
+    words = set(terms(sparse_text)) or raw_words
+    for hint in lexical_hints:
+        words.update(terms(hint))
     limit = int(os.getenv('RECALL_CANDIDATES','32'))
-    # Read past the requested shortlist so budget and explicit options can be checked first.
+    # Read past the requested shortlist so budget and product diversity can be checked first.
     depth = max(256, limit, spec.top_k * 8)
-    diagnostics = dict(filter_mode='sku_snapshot',depth=depth)
+    diagnostics = dict(filter_mode='sku_snapshot',depth=depth, lexical_rewrite=bool(bm25_query))
     cache = sku_index.model_cache()
     with closing(sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True)) as db:
         db.row_factory = sqlite3.Row
         db.execute("BEGIN")
         count = db.execute('SELECT count(*) FROM variants').fetchone()[0]
-        dense = await _vector(path,cache,query,count,depth,diagnostics) if words else None
+        dense = await _vector(path,cache,query,count,depth,diagnostics) if raw_words else None
         sparse = lexical(path, words, depth)
         if sku_index.fingerprint(path) != stamp:
             raise RuntimeError("检索期间商品目录已更换，请重试")
         diagnostics.update(lexical_candidates=len(sparse),vector_candidates=len(dense or []))
         shops, products = {}, {}
-        required = {w for w in words if re.fullmatch(r'单盘|双盘|\d{4,}',w)}
-        # Restrict named connectors only when this listing has distinct options.
-        connectors = words & {"type-c", "nvme", "sata", "usb", "usb-c"}
-
-        @lru_cache(maxsize=512)
-        def variant_terms(pid):
-            return {t for v in db.execute('SELECT spec FROM variants WHERE pid=?',(pid,)) for t in terms(v[0])}
 
         def resolve(key, value):
             row = db.execute(f"""SELECT pid, sku, title, category, spec, cents, shop FROM variants v
                 JOIN products USING(pid) WHERE v.{key}=?""",(value,)).fetchone()
-            if row is None or spec.category and spec.category not in row['category'].split('›'):
+            if row is None:
                 return None
-            # Do not substitute a different bay count or numeric option. Numeric models
-            # found only in the title (e.g. GPU names) remain searchable.
-            if required or connectors:
-                tokens = set(terms(row['spec']))
-                if (connectors - tokens) & variant_terms(row['pid']):
-                    return None
-                missing = required - tokens
-                if missing and (missing & variant_terms(row['pid']) or missing - set(terms(row['title']))):
-                    return None
             sku = row['sku']
             shops[row['pid']] = row['shop']
             if sku not in products:
@@ -129,6 +139,9 @@ async def search(path, spec):
         reranker=LocalReranker(cache) if cache else None, hybrid_enabled=True, recall_candidates=limit,
         hybrid_lexical_weight=float(os.getenv('HYBRID_LEXICAL_WEIGHT','1')),
         hybrid_vector_weight=float(os.getenv('HYBRID_VECTOR_WEIGHT','1')))
+    if vector is not None:
+        vector = list(_diverse_vector_hits(vector, spec))
+        diagnostics["vector_skus_per_product"] = VECTOR_SKUS_PER_PRODUCT
     response = await use_case.rank_hybrid(spec,bm25,vector,diagnostics)
     response['source'] = shopsim.SOURCE
     for card in response['hits']:

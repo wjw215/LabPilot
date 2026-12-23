@@ -46,12 +46,17 @@ def test_import_and_variant_constraints(catalog,monkeypatch):
         result=search(catalog,q,100)[0]
         assert result["sku"]=="P1234-S2" and result["reference_cents"]==9900
         assert result["invoice"]=="未知" and result["source"]==shopsim.SOURCE
-    for q in ["P1234-S1","P1234 双盘","P1234 Type-C","60737 硬盘盒"]:
+    for q in ["P1234 双盘","P1234 Type-C","60737 硬盘盒","P1234-S2 双盘"]:
+        assert search(catalog,q,100)[0]["sku"]=="P1234-S2"
+    assert search(catalog,"P1234 单盘")[0]["sku"]=="P1234-S2"
+    for q in ["P1234-S1","P1234-S1 单盘"]:
         hits=search(catalog,q,100)
         assert not hits and hits.diagnostics["filtered_out"][0]["reason"]=="over_price_cap"
     assert not search(catalog,"P1234",98.999)
     assert search(catalog,"P1234-S7").diagnostics["missing_identifiers"]==["P1234-S7"]
-    assert not search(catalog,"P1234",category="硬盘")
+    assert search(catalog,"P1234",category="硬盘")
+    assert search(catalog,"硬盘底座",category="其他",required_material_tags=["金属"],
+                  excluded_material_tags=["塑料"])
     with pytest.raises(HTTPException):
         search(catalog,"硬盘盒",ship_to="CN")
     assert not search(catalog,'⚡"')
@@ -221,16 +226,45 @@ def test_hybrid_uses_individual_variants_and_canonical_dedup(catalog,monkeypatch
     monkeypatch.setattr(products.LocalReranker,"rerank",rank)
     hits=tools.catalog_search(catalog,"帮我找一个能外接的硬盘")
     assert hits.diagnostics["recall_strategy"]=="hybrid_rerank"
-    assert len(observed)==3 and any('60737' in d for d in observed)
+    assert sorted(observed) == sorted([
+        "规格：双盘Type-C 60737 类目：硬盘盒 标题：样例硬盘底座",
+        "规格：单盘USB 50740 类目：硬盘盒 标题：样例硬盘底座",
+        "规格：基础 类目：硬盘 标题：硬盘",
+    ])
     assert [x["product_id"] for x in hits]==["P1234","P5678"]
     assert hits[0]["sku"]=="P1234-S2" and hits[0]["reference_cents"]==9900
-    assert not tools.catalog_search(catalog,"双盘",100)
+    assert tools.catalog_search(catalog,"双盘",100)[0]["sku"]=="P1234-S2"
     assert tools.catalog_search(catalog,"硬盘",100)[0]["sku"]=="P1234-S2"
     assert not tools.catalog_search(catalog,"硬盘",98)
     async def failed(*args):
         raise RuntimeError("offline")
     monkeypatch.setattr(products.LocalReranker,"rerank",failed)
     assert tools.catalog_search(catalog,"硬盘").diagnostics["recall_strategy"]=="hybrid_only"
+
+
+def test_vector_diversity_after_budget_keeps_lexical_candidates(tmp_path, monkeypatch):
+    from labpilot.local import sku_retrieval, products, sku_index
+    from labpilot.globex.retrieval_ports import VectorHit
+
+    path = tmp_path/"catalog.sqlite3"
+    shopsim.build_index([listing(1234, "显卡", "配件", ("超预算", 200), ("甲", 50),
+                                 ("乙", 60), ("丙", 70), ("丁", 80), ("戊", 90)),
+                         listing(5678, "显卡", "配件", ("索泰RTX3080", 99))], path)
+    async def vector(*args):
+        return [VectorHit(f"P1234-S{i}", 1.) for i in range(1,7)] + [VectorHit("P5678-S1", .5)]
+    batches = []
+    async def rank(self, query, documents):
+        batches.append(documents)
+        return [float("RTX3080" in d) for d in documents]
+    monkeypatch.setattr(sku_index, "model_cache", lambda: "fixture")
+    monkeypatch.setattr(sku_retrieval, "_vector", vector)
+    monkeypatch.setattr(products.LocalReranker, "rerank", rank)
+    hits = tools.catalog_search(path, "3080", 100)
+    assert hits[0]["sku"] == "P5678-S1"
+    assert len(batches) == 1
+    assert [d.split()[0] for d in batches[0]] == ["规格：甲", "规格：乙", "规格：丙", "规格：索泰RTX3080"]
+    tools.catalog_search(path, "显卡", 100)
+    assert len(batches[1]) == 6  # BM25 can still contribute the fourth and fifth SKUs.
 
 
 @pytest.mark.skipif(not shopsim.DEFAULT.is_file(), reason="未安装可选的 ShopSimulator Fine 数据")
@@ -240,8 +274,8 @@ def test_real_snapshot_replay(tmp_path,monkeypatch):
     hits=tools.catalog_search(shopsim.DEFAULT,"绿联 50740 硬盘盒",100)
     assert hits[0]["sku"]=="P717980338959-S5006729564237"
     assert hits[0]["reference_cents"]==9900
-    assert not tools.catalog_search(shopsim.DEFAULT,"P717980338959 双盘",100)
-    assert not tools.catalog_search(shopsim.DEFAULT,"P717980338959 Type-C",100)
+    assert tools.catalog_search(shopsim.DEFAULT,"P717980338959 双盘",100)[0]["reference_cents"]<=10000
+    assert tools.catalog_search(shopsim.DEFAULT,"P717980338959 Type-C",100)[0]["reference_cents"]<=10000
     assert not tools.catalog_search(shopsim.DEFAULT,"P717980338959",98)
     assert tools.catalog_search(shopsim.DEFAULT,"我想要一款硬盘盒。")
 
@@ -295,3 +329,51 @@ def test_taobao_media_import_and_history(tmp_path, monkeypatch):
         shopsim.main()
         assert fingerprint(path)==before
         assert c.get("/api/state",params=params).json()["product_media"]==state["product_media"]
+
+
+def test_dual_query_routes_original_to_dense_and_rerank(catalog, monkeypatch):
+    from labpilot.local import products, sku_index, sku_retrieval
+    from labpilot.globex.retrieval_ports import VectorHit
+    from labpilot.globex.bm25 import terms
+    query = "请帮我推荐一款硬盘盒，预算100元以内，不能是双盘，线长20厘米，带USB。" + "适合出差。" * 15
+    assert 100 < len(query) <= 256
+    seen = {}
+
+    async def vector(path, cache, text, *args):
+        seen["dense"] = text
+        return [VectorHit("P1234-S2", 1.)]
+
+    def lexical(path, words, depth):
+        seen["bm25"] = words
+        return []
+
+    async def rank(self, text, docs):
+        seen["rank"] = text
+        return [1.] * len(docs)
+
+    monkeypatch.setattr(sku_retrieval, "_vector", vector)
+    monkeypatch.setattr(sku_retrieval, "lexical", lexical)
+    monkeypatch.setattr(sku_index, "model_cache", lambda: "fixture")
+    monkeypatch.setattr(products.LocalReranker, "rerank", rank)
+    args = tools.Products(query=query, bm25_query="移动硬盘盒 双盘 usb 20cm", max_yuan=100, category="数码")
+    assert tools.catalog_search(catalog, *args.search_args())[0]["sku"] == "P1234-S2"
+    assert seen["dense"] == seen["rank"] == query
+    assert seen["bm25"] == set(terms("移动硬盘盒 双盘 usb 20cm 数码"))
+    assert "100" in terms(query) and "100" not in seen["bm25"]
+    # An old tool call missing the new field must not silently use a rule rewrite.
+    tools.catalog_search(catalog, query, max_yuan=100)
+    assert seen["bm25"] == set(terms(query))
+    assert tools.catalog_search(catalog, "P1234-S2", bm25_query="P1234-S1")[0]["sku"]=="P1234-S2"
+
+
+def test_development_split_has_disjoint_targets():
+    from evals.shopsim_dual import split
+    gold = [dict(asin=str(i), category=str(i % 3), instructions=[dict(options=["规格"])])
+            for i in range(10)]
+    variants = {f"P{i}": {"规格"} for i in range(1, 10)}
+    groups = split(gold, variants, [0, 1], size=5)
+    assert groups == split(gold, variants, [0, 1], size=5)
+    assert groups["unavailable_specs"] == [0]
+    assert groups["dev"][:2] == [0, 1]
+    assert len(groups["dev"]) == len(groups["test"]) == 5
+    assert sorted(groups["dev"] + groups["test"]) == list(range(10))

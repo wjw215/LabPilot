@@ -109,9 +109,9 @@ def index_settings(digest, cache):
                            qdrant_collection=collection, qdrant_url=None)
 
 
-async def _execute(path, spec):
+async def _execute(path, spec, lexical_hints=(), bm25_query=None):
     if path.suffix == ".sqlite3":
-        return await sku_retrieval.search(path, spec)
+        return await sku_retrieval.search(path, spec, lexical_hints=lexical_hints, bm25_query=bm25_query)
     await sku_retrieval.close_index()
     repo, digest = load_catalog(path)
     cache = os.getenv("LAB_MODEL_CACHE")
@@ -145,30 +145,33 @@ async def _execute(path, spec):
             await index.close()
 
 
-def _run(path, spec):
-    return asyncio.run(_execute(path, spec))
+def _run(path, spec, lexical_hints=(), bm25_query=None):
+    return asyncio.run(_execute(path, spec, lexical_hints, bm25_query))
 
 
 @span("retrieval.catalog", "retriever")
 def catalog_search(path, query, max_yuan=None, category=None, ship_to=None,
-                   excluded_material_tags=(), required_material_tags=(), top_k=LIMIT):
+                   excluded_material_tags=(), required_material_tags=(), top_k=LIMIT, bm25_query=None):
     require(path.is_file(), "未找到本地商品库，请检查 --catalog 路径")
-    require(query.strip() and len(query)<=100, "请描述想找的商品或用途")
+    require(query.strip() and len(query)<=(256 if path.suffix == ".sqlite3" else 100), "请描述想找的商品或用途")
     require(not ship_to or ship_to in TariffSchedule(ExchangeRateTable()).supported_destinations(),
             "暂不支持该收货目的地")
+    hints = ()
     if path.suffix == ".sqlite3":
-        require(not (ship_to or excluded_material_tags or required_material_tags),
-                "淘宝快照缺少配送与材质验证信息，无法核实这些条件")
-        query = shopsim.normalize_query(query)
-        require(query, "请描述想找的商品或用途")
-        if shopsim.IDENTIFIER.search(query):
-            return Results(*shopsim.exact(path, query, max_yuan, category, top_k))
+        require(not ship_to, "淘宝快照缺少配送信息，无法核实收货目的地")
+        query = query.strip()
+        if shopsim.IDENTIFIER.search(shopsim.normalize_query(query)):
+            return Results(*shopsim.exact(path, query, max_yuan, top_k))
+        # Category and desired materials are search hints, never exclusion rules.
+        hints = [shopsim.normalize_query(t) for t in (category, *required_material_tags) if t]
+        category = None
+        required_material_tags = excluded_material_tags = ()
     else:
         category = _normalize_category(category,query)
     spec = ProductSearchSpec(normalized_query=query, category=category,
                              price_max_major=max_yuan, ship_to=ship_to, top_k=top_k,
                              excluded_material_tags=excluded_material_tags,
                              required_material_tags=required_material_tags)
-    response = _worker.submit(copy_context().run, _run, path, spec).result()
+    response = _worker.submit(copy_context().run, _run, path, spec, hints, bm25_query).result()
     return Results((_item(card, response["recall_strategy"]) for card in response["hits"]),
                    {k:v for k,v in response.items() if k != "hits"})

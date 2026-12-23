@@ -63,22 +63,15 @@ def build_index(rows, target):
 
 
 def _choose(options, words, cap):
-    # A named option must not be exchanged for another just to make the budget.
-    tokens_by_sku = [(v, set(terms(v["spec"]))) for v in options]
-    sets = [tokens for _, tokens in tokens_by_sku]
-    varying = set.union(*sets) - set.intersection(*sets)
-    required = {w for w in words if re.fullmatch(r"\d{4,}|单盘|双盘", w)}
-    required.update(words & varying)
-    matching = [(len(words & tokens), v) for v, tokens in tokens_by_sku if required <= tokens]
-    if not matching:
-        return None, "spec_mismatch"
+    # Exact IDs restrict options. Free text only ranks affordable variants.
+    matching = [(len(words & set(terms(v["spec"]))), v) for v in options]
     eligible = [pair for pair in matching if cap is None or pair[1]["cents"] <= cap]
     if not eligible:
         return min(matching, key=lambda pair: pair[1]["cents"])[1], "over_price_cap"
     return max(eligible, key=lambda pair: pair[0])[1], None
 
 
-def exact(path, query, max_yuan, category, top_k):
+def exact(path, query, max_yuan, top_k):
     query = normalize_query(query)
     ids = list(dict.fromkeys(IDENTIFIER.findall(query.upper())))
     words = set(terms(IDENTIFIER.sub(" ", query)))
@@ -99,10 +92,7 @@ def exact(path, query, max_yuan, category, top_k):
                 options = [v for v in options if v["sku"] in specific]
                 if not options:
                     continue
-            if category and category not in row["category"].split("›"):
-                variant, reason = None, "category_mismatch"
-            else:
-                variant, reason = _choose(options, words, cap)
+            variant, reason = _choose(options, words, cap)
             if reason:
                 if len(filtered) < 5:
                     record = dict(product_id=pid, title=row["title"], category=leaf, reason=reason)
